@@ -3,59 +3,59 @@ resolver = "3"
 members = ["crates/*", "apps/*", "xtask"]
 
 [workspace.package]
-version = "0.7.0"
+version = "0.7.2"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.97"
-repository = "https://github.com/storytold/craft-anything"
+repository = "https://github.com/steve12345585/snipe-anything"
 
 [workspace.dependencies]
-craft-evm = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-java-class = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-android-res = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-har = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-pcap = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
+craft-evm = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-java-class = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-android-res = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-har = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-pcap = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
 # internal
-craft-anything-evidence = { path = "crates/evidence" }
-craft-anything-formats = { path = "crates/formats" }
-craft-anything-disasm = { path = "crates/disasm" }
-craft-anything-js = { path = "crates/js" }
-craft-anything-analysis = { path = "crates/analysis" }
-craft-anything-platform = { path = "crates/platform" }
-craft-anything-engines = { path = "crates/engines" }
-craft-anything-engine = { path = "crates/engine" }
-craft-anything-ai = { path = "crates/ai" }
-craft-anything-mcp = { path = "crates/mcp" }
-craft-anything-setup = { path = "crates/setup" }
-craft-anything-ui-egui = { path = "crates/ui-egui" }
-craft-anything-testkit = { path = "crates/testkit" }
+snipe-anything-evidence = { path = "crates/evidence" }
+snipe-anything-formats = { path = "crates/formats" }
+snipe-anything-disasm = { path = "crates/disasm" }
+snipe-anything-js = { path = "crates/js" }
+snipe-anything-analysis = { path = "crates/analysis" }
+snipe-anything-platform = { path = "crates/platform" }
+snipe-anything-engines = { path = "crates/engines" }
+snipe-anything-engine = { path = "crates/engine" }
+snipe-anything-ai = { path = "crates/ai" }
+snipe-anything-mcp = { path = "crates/mcp" }
+snipe-anything-setup = { path = "crates/setup" }
+snipe-anything-ui-egui = { path = "crates/ui-egui" }
+snipe-anything-testkit = { path = "crates/testkit" }
 
 # external
 # Shared unwrapped standard Base64 encoding; decoding keeps format-specific validation.
-craft-mime = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
+craft-mime = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
 # Lenient ZIP inspection with all existing compression methods and serialized listings.
-craft-zip = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b", features = ["lenient", "lenient-bzip2", "lenient-lzma", "lenient-zstd", "serde"] }
+craft-zip = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48", features = ["lenient", "lenient-bzip2", "lenient-lzma", "lenient-zstd", "serde"] }
 # Shared bounded TAR/CPIO listing, including current compatibility fixes.
-craft-tar = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b", features = ["serde"] }
+craft-tar = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48", features = ["serde"] }
 # XML plist reader; prerequisite craft-libs #1633 (repin after merge).
-craft-elf = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b", features = ["serde"] }
-craft-pe = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b", features = ["serde"] }
-craft-macho = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b", features = ["serde"] }
-craft-jsonc = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-sourcemap = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-wasm = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-plist = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-sniff = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-dex = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-pkcs7 = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-sqlite = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-jsonrpc = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-mcp-server = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-dds = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-image-codecs = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b", default-features = false, features = ["webp"] }
-craft-nightly = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-update = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
-craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "32764922248316a8888aa68721cda80c368d505b" }
+craft-elf = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48", features = ["serde"] }
+craft-pe = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48", features = ["serde"] }
+craft-macho = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48", features = ["serde"] }
+craft-jsonc = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-sourcemap = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-wasm = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-plist = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-sniff = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-dex = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-pkcs7 = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-sqlite = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-jsonrpc = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-mcp-server = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-dds = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-image-codecs = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48", default-features = false, features = ["webp"] }
+craft-nightly = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-update = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
+craft-ui = { git = "https://github.com/steve12345585/snipe-libs", rev = "58ec84fbcff4e92afb72cd27483ea1526528db48" }
 thiserror = "2"
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
@@ -119,7 +119,7 @@ debug = "line-tables-only"
 lto = "thin"
 codegen-units = 1
 
-# The browser build (apps/craft-anything-web, `trunk build --release`): small and fast to load.
+# The browser build (apps/snipe-anything-web, `trunk build --release`): small and fast to load.
 [profile.web-release]
 inherits = "release"
 opt-level = "s"
@@ -129,26 +129,26 @@ debug = false
 strip = true
 panic = "abort"
 
-# wgpu-hal with a Metal shader-language probe (Craft Anything #742; upstream wgpu #10687).
-# Remove this once the upstream wgpu release picks a Metal version the compiler accepts. See vendor/wgpu-hal/CRAFT_ANYTHING.md.
+# wgpu-hal with a Metal shader-language probe (Snipe Anything #742; upstream wgpu #10687).
+# Remove this once the upstream wgpu release picks a Metal version the compiler accepts. See vendor/wgpu-hal/SNIPE_ANYTHING.md.
 [patch.crates-io]
 wgpu-hal = { path = "vendor/wgpu-hal" }
-# storytold/winit (matching storytold/egui and craft-libs).
-winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
-# egui 0.37 from storytold/egui (HarfRust text shaping and Indic script support).
-ecolor = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
-emath = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
-epaint = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
-epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
-egui = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
-egui-winit = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+# steve12345585/snipe-winit (matching steve12345585/snipe-egui and craft-libs).
+winit = { git = "https://github.com/steve12345585/snipe-winit", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
+# egui 0.37 from steve12345585/snipe-egui (HarfRust text shaping and Indic script support).
+ecolor = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+emath = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+epaint = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+epaint_default_fonts = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui-winit = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
 egui-wgpu = { path = "vendor/egui-wgpu" }
-egui_glow = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
-egui_extras = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
-egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
-eframe = { git = "https://github.com/storytold/egui.git", rev = "399fc6e0ea65059e37de680f11ebbd177bf7d4ff" }
+egui_glow = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui_extras = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui_kittest = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+eframe = { git = "https://github.com/steve12345585/snipe-egui", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
 
-# `eframe` and `egui_kittest` above resolve `egui-wgpu` from `storytold/egui.git`; override it
+# `eframe` and `egui_kittest` above resolve `egui-wgpu` from `steve12345585/snipe-egui.git`; override it
 # there so the vendored WARP filtering patch stays active on `0.37`.
-[patch."https://github.com/storytold/egui.git"]
+[patch."https://github.com/steve12345585/snipe-egui"]
 egui-wgpu = { path = "vendor/egui-wgpu" }

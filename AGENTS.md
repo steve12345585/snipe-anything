@@ -21,15 +21,15 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## Changing code
 
 8. A PR SHOULD cover one issue and change nothing the fix does not need, except refactors; open an issue for other bugs you find. Moving code and changing behaviour SHOULD be separate PRs, so a move reviews as a move.
-9. Reusable parsers, codecs, protocols and widgets SHOULD live in storytold/craft-libs: extend it instead of adding an app copy. A move is its own PR that keeps behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
-10. Git dependencies SHOULD come only from storytold, with all storytold/craft-libs crates at one `rev` that is merged on storytold/craft-libs `main`; a `rev` move is its own PR.
+9. Reusable parsers, codecs, protocols and widgets SHOULD live in steve12345585/snipe-libs: extend it instead of adding an app copy. A move is its own PR that keeps behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
+10. Git dependencies SHOULD come only from storytold, with all steve12345585/snipe-libs crates at one `rev` that is merged on steve12345585/snipe-libs `main`; a `rev` move is its own PR.
 11. Apps SHOULD be Rust only: no handwritten JavaScript or TypeScript, Tauri, Electron or webview.
 12. Calendar dates SHOULD use `chrono`; code SHOULD NOT hand-roll calendar or UTC math.
 13. Fix the code a lint reports; you SHOULD NOT silence it with an `allow` attribute or a lint-config edit. Non-test code SHOULD NOT panic; `unsafe`, with its `allow(unsafe_code)`, belongs only in modules `## This repository` names, each block with a `// SAFETY:` comment.
 14. Panels SHOULD change engine state only through registered commands, so the automation interface can do everything a panel does. Colours, sizes and fonts SHOULD come from theme tokens, so every theme applies. Every feature SHOULD also work without the GUI, through the automation interface.
 15. You SHOULD NOT present unsupported, partial or placeholder behaviour as success: tell the user, in the GUI and in CLI and automation results.
-16. User-facing text SHOULD go through the translation system with English as the key. Feature PRs SHOULD add English only; translations are added in storytold/craft-i18n. A missing translation shows in English and SHOULD NOT block a PR or release.
-17. Workflows SHOULD call storytold/craft-common-actions. A feature or fix PR SHOULD NOT change `.github/workflows/`; a CI change goes in its own PR, for its own review.
+16. User-facing text SHOULD go through the translation system with English as the key. Feature PRs SHOULD add English only; translations are added in steve12345585/Snipe-i18n. A missing translation shows in English and SHOULD NOT block a PR or release.
+17. Workflows SHOULD call steve12345585/snipe-common-actions. A feature or fix PR SHOULD NOT change `.github/workflows/`; a CI change goes in its own PR, for its own review.
 18. Agent entry points (`<app>-cli mcp`) MUST refuse to start without `--automation-read-root` and `--automation-write-root` and refuse file access outside them.
 19. An append-only progress log SHOULD get a new fragment file per change, at the path `## This repository` names, instead of editing the log, so parallel PRs don't conflict.
 20. You MUST keep secrets and personal details, except credits a person consented to, out of code, logs, fixtures and requests. You MUST report a vulnerability through the repository's private security advisory, never in public.
@@ -40,7 +40,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 
 23. You MUST NOT copy another product's code, assets or wording, and MUST NOT read GPL, LGPL or AGPL source. An agent that operates a proprietary app MUST only write a behaviour specification; an agent that writes code MUST NOT operate that app or read its install. Before learning from another product or adding an asset or fixture: read standards/clean-room.md.
 24. Every asset and fixture MUST be our own work or allowed by the clean-room standard, with its provenance recorded in the same change.
-25. Font files SHOULD go in storytold/craft-fonts, not other repositories. Before adding or embedding a font, read standards/licences.md.
+25. Font files SHOULD go in steve12345585/snipe-fonts, not other repositories. Before adding or embedding a font, read standards/licences.md.
 26. A new dependency's licence MUST be on standards/licences.md; one not on it needs a merged RFC first, so leave the dependency out until then.
 
 ## Tests
@@ -63,12 +63,12 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## This repository
 <!-- craft-agents:end -->
 
-Craft Anything is a native, pure-Rust app that shows anyone how a piece of software works (programs, apps, files, websites, phones) with evidence-backed answers, then helps them rebuild it. It ships a desktop app (egui), a CLI and an MCP server, all driven by one engine. Display name **Craft Anything**; machine names `craft-anything-*`; bundle id `ai.storyteller.craft-anything`.
+Snipe Anything is a native, pure-Rust app that shows anyone how a piece of software works (programs, apps, files, websites, phones) with evidence-backed answers, then helps them rebuild it. It ships a desktop app (egui), a CLI and an MCP server, all driven by one engine. Display name **Snipe Anything**; machine names `snipe-anything-*`; bundle id `com.snipebrowser.snipe-anything`.
 
 ## Layout
 
 - `crates/`: layers L0-L6, lowest first: evidence and formats (L0), disasm and js (L1), analysis and platform (L2), engines (L3), engine (L4), ai, mcp and setup (L5), ui-egui (L6, the only crate that uses egui, eframe, winit or rfd); testkit has test helpers. `cargo xtask layers` enforces the layering, and new crates are registered in `xtask/src/main.rs`. The full map is in [docs/extending.md](docs/extending.md).
-- `apps/`: `craft-anything` (desktop), `craft-anything-cli` (CLI and `mcp`), `craft-anything-web` (browser viewer).
+- `apps/`: `snipe-anything` (desktop), `snipe-anything-cli` (CLI and `mcp`), `snipe-anything-web` (browser viewer).
 - User-visible behaviour is a `ToolSpec` in `crates/engine/src/tools/<area>.rs`; the UI, CLI, MCP and the AI agent dispatch by id. Where each kind of addition goes: [docs/extending.md](docs/extending.md).
 - Headless parity: every app action is a row in `crates/ui-egui/tests/headless_parity.rs` (`Tool`, `Cli`, `Pending` or `UiOnly`). That table is the app's [RFC-0052](https://github.com/storytold/craft-contrib/blob/main/rfcs/0052-headless-reach.md) `headless:` column: `Tool` (and `Cli` `tool <id>`) is `yes`, any other `Cli` row is `partial` (`engine-gap`: the MCP server has no tool for it), `Pending` is `no` (`engine-gap`), `UiOnly` is `no` (`window`); the mapping is written there.
 - The plan is `docs/ROADMAP.md` (open work: `cargo xtask pending`; items have ids `R<milestone>.<n>`, an owner role and `- [ ]` pending changes). Status: `docs/STATUS.md`, `docs/tool-status.md`. Past mistakes and their fixes: [docs/pitfalls.md](docs/pitfalls.md). Private plans may live in `plan/` (gitignored).
@@ -77,11 +77,11 @@ Craft Anything is a native, pure-Rust app that shows anyone how a piece of softw
 
 - Branches are named `feature/`, `bugfix/`, `hotfix/`, `refactor/`, `docs/`, `test/` or `chore/`, then the roadmap id (`feature/r1.1-target-kind`). PRs are squash-merged, so the title is the commit message.
 - `unsafe_code = "forbid"` workspace-wide; no module allows `unsafe`.
-- External programs run through `craft_anything_platform::process`, and locks use `craft_anything_platform::sync::Mutex` (clippy refuses `std::sync::Mutex`; `cargo xtask locks` checks session reads).
+- External programs run through `snipe_anything_platform::process`, and locks use `snipe_anything_platform::sync::Mutex` (clippy refuses `std::sync::Mutex`; `cargo xtask locks` checks session reads).
 - Clean room mode: `session.clean_room()` is true unless Deep mode is on; the tools it allows are listed in `crates/engine/src/clean_room.rs`.
 - `cargo xtask secrets` checks what git would commit; `git config core.hooksPath .githooks` enables its hook.
 - `log/` is gitignored (local scratch).
 
 ## Checks
 
-For the crates you changed: `cargo xtask fmt`, `cargo test -p <crates>`, `cargo clippy -p <crates> --all-targets -- -D warnings`. Also, when they apply: `cargo build -p craft-anything-cli` (two `crates/ai` tests start it), `cargo xtask layers`, `cargo xtask locks`, `cargo xtask secrets`, `cargo xtask wasm` (L0-L2) and `cargo xtask tools` (after adding tools; commit `docs/tools.md`).
+For the crates you changed: `cargo xtask fmt`, `cargo test -p <crates>`, `cargo clippy -p <crates> --all-targets -- -D warnings`. Also, when they apply: `cargo build -p snipe-anything-cli` (two `crates/ai` tests start it), `cargo xtask layers`, `cargo xtask locks`, `cargo xtask secrets`, `cargo xtask wasm` (L0-L2) and `cargo xtask tools` (after adding tools; commit `docs/tools.md`).

@@ -5,8 +5,8 @@ use crate::i18n::tr;
 use crate::state::FirstRunStep;
 use crate::theme::{self, Tokens};
 use crate::{CraftApp, icons, widgets};
-use craft_anything_ai::{BackendKind, Detected};
-use craft_anything_engine::Mode;
+use snipe_anything_ai::{BackendKind, Detected};
+use snipe_anything_engine::Mode;
 use egui::{Align2, RichText, Ui, Vec2};
 
 pub fn show(app: &mut CraftApp, ui: &mut Ui) {
@@ -103,7 +103,7 @@ fn welcome(app: &mut CraftApp, ui: &mut Ui) {
     let t = Tokens::get(ui.ctx());
     ui.add(crate::app_icon(132.0));
     ui.add_space(theme::space::XL);
-    ui.label(theme::heading(tr("Craft Anything"), theme::TITLE));
+    ui.label(theme::heading(tr("Snipe Anything"), theme::TITLE));
     ui.add_space(theme::space::SM);
     ui.label(RichText::new(tr("Find out how any software works, then craft your own.")).size(theme::LEAD).color(t.text_dim));
     ui.add_space(theme::space::XXL);
@@ -373,8 +373,8 @@ fn purpose(app: &mut CraftApp, ui: &mut Ui, width: f32) {
     });
 }
 
-fn purpose_icon(p: craft_anything_engine::project::Purpose) -> &'static str {
-    use craft_anything_engine::project::Purpose::*;
+fn purpose_icon(p: snipe_anything_engine::project::Purpose) -> &'static str {
+    use snipe_anything_engine::project::Purpose::*;
     match p {
         OwnOrAuthorized => "user",
         Education => "graduation-cap",
@@ -415,7 +415,7 @@ fn done(app: &mut CraftApp, ui: &mut Ui) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use craft_anything_ai::BackendConfig;
+    use snipe_anything_ai::BackendConfig;
     use egui_kittest::Harness;
     use egui_kittest::kittest::Queryable;
 
@@ -500,7 +500,7 @@ mod tests {
         let effective_scale = 1.5 * 1.5;
         let size = egui::vec2(760.0, 520.0) / effective_scale;
         let mut h = guide(FirstRunStep::Brain, size, effective_scale);
-        let service = craft_anything_ai::providers::services().iter().enumerate().find(|(i, s)| *i != 0 && !s.needs_address).unwrap().0;
+        let service = snipe_anything_ai::providers::services().iter().enumerate().find(|(i, s)| *i != 0 && !s.needs_address).unwrap().0;
         let app = h.state_mut();
         app.state.detect_tab = Some(crate::detect_tabs::DetectTab::Providers);
         app.server_form.service = service;

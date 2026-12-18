@@ -4,7 +4,7 @@
 
 use crate::inbox::{Inbox, Request, SubmissionStatus};
 use crate::workspace::{CheckResult, Status, Step, Workspace};
-use craft_anything_evidence::{ErrorCode, ToolError};
+use snipe_anything_evidence::{ErrorCode, ToolError};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashSet;
@@ -21,7 +21,7 @@ pub const FEED_LOCK: &str = "inbox/feed.lock";
 
 /// The format written today (6 binds saved replies to delivery receipts; 5 marks open plan steps
 /// stopped at a run's end; 4 saves a dismissed plan; 3 saved pictures); unversioned files are a bare
-/// list. An older Craft Anything won't rewrite a file it can't read (`save` refuses a newer version).
+/// list. An older Snipe Anything won't rewrite a file it can't read (`save` refuses a newer version).
 pub const FEED_VERSION: u32 = 6;
 
 /// What the person sent: as the feed shows it, and the pictures attached to it (their copies in
@@ -222,7 +222,7 @@ fn read_previous(path: &Path) -> Result<Option<Vec<u8>>, ToolError> {
         Err(e) => return Err(ToolError::io(path.display(), e)),
         Ok(_) => {}
     }
-    craft_anything_platform::fs::read_file_capped(path, MAX_FEED_BYTES).map(Some).map_err(|error| {
+    snipe_anything_platform::fs::read_file_capped(path, MAX_FEED_BYTES).map(Some).map_err(|error| {
         if error.code == ErrorCode::OverLimit {
             error.with_remediation("The original is unchanged. Keep a copy before restoring a smaller conversation, then reopen the project.")
         } else {
@@ -240,8 +240,8 @@ fn decode(bytes: &[u8]) -> Result<Option<Vec<FeedItem>>, ToolError> {
     }
     let Some(version) = value.get("version").and_then(Value::as_u64) else { return Ok(None) };
     if version > u64::from(FEED_VERSION) {
-        return Err(ToolError::unsupported("This project's conversation was saved by a newer Craft Anything, so it isn't changed.")
-            .with_remediation("Update Craft Anything and reopen the project to keep its conversation up to date."));
+        return Err(ToolError::unsupported("This project's conversation was saved by a newer Snipe Anything, so it isn't changed.")
+            .with_remediation("Update Snipe Anything and reopen the project to keep its conversation up to date."));
     }
     Ok(serde_json::from_value(value["items"].take()).ok())
 }
@@ -411,7 +411,7 @@ pub fn history(ws: &Workspace) -> Vec<FeedItem> {
 }
 
 /// Write the feed into the project folder (only one that exists; never creates one). A feed
-/// saved by a newer Craft Anything is never written over (docs/file-formats.md).
+/// saved by a newer Snipe Anything is never written over (docs/file-formats.md).
 pub fn save(root: &Path, feed: &mut LoadedFeed) -> Result<(), ToolError> {
     save_with_limit(root, feed, MAX_FEED_BYTES)
 }
@@ -562,7 +562,7 @@ fn lock_feed(root: &Path) -> Result<std::fs::File, ToolError> {
         return Err(ToolError::invalid("This project's inbox isn't a regular directory. Its conversation was not saved."));
     }
     let path = root.join(FEED_LOCK);
-    let file = craft_anything_platform::fs::open_lock_file(&path, true)?;
+    let file = snipe_anything_platform::fs::open_lock_file(&path, true)?;
     let started = std::time::Instant::now();
     loop {
         match file.try_lock() {
@@ -678,7 +678,7 @@ mod tests {
             }
             let translated = for_display_with(&ws, |notice| match notice {
                 DeliveryNotice::Unconfirmed { question, reply } => {
-                    craft_anything_platform::text::fill("Saved reply: {reply}; question: {question}", &[("reply", reply), ("question", question)])
+                    snipe_anything_platform::text::fill("Saved reply: {reply}; question: {question}", &[("reply", reply), ("question", question)])
                 }
                 DeliveryNotice::Retry => "Translated retry guidance".into(),
                 DeliveryNotice::ReadFailed { reason } => format!("Translated failure: {reason}"),
@@ -960,7 +960,7 @@ mod tests {
         assert_eq!(asks(&load(&ws)), 1, "kept with its answer");
         record_answer(&ws, &question, "Minimal").unwrap();
         assert_eq!(asks(&load(&ws)), 1, "not twice");
-        // One from a newer Craft Anything is shown as far as we can, never written over.
+        // One from a newer Snipe Anything is shown as far as we can, never written over.
         let newer = br#"{"version":99,"items":[{"User":"From the future"}],"extra":1}"#;
         std::fs::write(ws.root.join(FEED_FILE), newer).unwrap();
         assert!(save(&ws.root, &[FeedItem::User(UserItem::Text("x".into()))]).is_err());

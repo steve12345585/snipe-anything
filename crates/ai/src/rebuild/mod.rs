@@ -19,17 +19,17 @@
 
 use crate::cli_agents::{Builder, CliSpec};
 use crate::{AgentEvent, AiHub, BackendKind, Conversation, Role};
-use craft_anything_engine::inbox::{Answer, Inbox, InboxDir, Request};
-use craft_anything_engine::project::{Project, Purpose};
-use craft_anything_engine::questions::AskedQuestion;
-use craft_anything_engine::workspace::progress::{AppFingerprintCache, BuildProgress};
-use craft_anything_engine::workspace::{CheckResult, ProjectUsage, Status, TargetRef, Workspace};
-use craft_anything_engine::{CallOptions, Caller, CancelToken, Engine, ToolOutput};
-use craft_anything_engines::game;
-use craft_anything_evidence::{ErrorCode, ToolError};
-pub use craft_anything_platform::serve::StaticServer;
-use craft_anything_platform::serve::serve_dir;
-use craft_anything_platform::sync::Mutex;
+use snipe_anything_engine::inbox::{Answer, Inbox, InboxDir, Request};
+use snipe_anything_engine::project::{Project, Purpose};
+use snipe_anything_engine::questions::AskedQuestion;
+use snipe_anything_engine::workspace::progress::{AppFingerprintCache, BuildProgress};
+use snipe_anything_engine::workspace::{CheckResult, ProjectUsage, Status, TargetRef, Workspace};
+use snipe_anything_engine::{CallOptions, Caller, CancelToken, Engine, ToolOutput};
+use snipe_anything_engines::game;
+use snipe_anything_evidence::{ErrorCode, ToolError};
+pub use snipe_anything_platform::serve::StaticServer;
+use snipe_anything_platform::serve::serve_dir;
+use snipe_anything_platform::sync::Mutex;
 use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -74,7 +74,7 @@ pub use output::{built_program, launch, site_dir};
 pub use runs::{RunSet, Started, Stopped, keep_queue_moving};
 pub use stand_in::StandIns;
 
-pub use craft_anything_engine::workspace::Step;
+pub use snipe_anything_engine::workspace::Step;
 
 /// What the UI shows, in order.
 #[derive(Debug, Clone, PartialEq)]
@@ -208,7 +208,7 @@ pub struct Note {
 /// earlier waiting note already carries, so two notes don't repeat the same ones.
 fn note_with_just_asked(text: String, ws: &Workspace, clean_room: bool, skip: &[AskedQuestion]) -> (String, Vec<AskedQuestion>) {
     let asked: Vec<AskedQuestion> =
-        craft_anything_engine::questions::untold(ws, !clean_room).into_iter().filter(|q| !skip.iter().any(|s| same_question(s, q))).collect();
+        snipe_anything_engine::questions::untold(ws, !clean_room).into_iter().filter(|q| !skip.iter().any(|s| same_question(s, q))).collect();
     if asked.is_empty() {
         return (text, asked);
     }
@@ -228,7 +228,7 @@ fn resume_ghidra<'a>(ws: &Workspace, notes: impl IntoIterator<Item = &'a Note>) 
 /// stop's lock is busy, a file can't be removed): Ghidra stays off, the built-in engine covers it,
 /// and it's logged.
 fn let_ghidra_run_again(project: &std::path::Path, asked: std::time::SystemTime) {
-    if let Err(e) = craft_anything_engine::tools::deep::resume_for(project, asked) {
+    if let Err(e) = snipe_anything_engine::tools::deep::resume_for(project, asked) {
         log::warn!("couldn't let Ghidra be used again for this project: {e}");
     }
 }
@@ -267,7 +267,7 @@ pub(super) fn run_deep_mode(hub: &AiHub, opts: &RunOptions) -> bool {
         .try_session()
         .map(|s| s.clean_room())
         .or(opts.clean_room)
-        .unwrap_or_else(|| !craft_anything_engine::Settings::load_from(&hub.settings_path()).deep_mode)
+        .unwrap_or_else(|| !snipe_anything_engine::Settings::load_from(&hub.settings_path()).deep_mode)
 }
 
 /// Whether a run starts by studying: its capture isn't from this mode, or the project's kept
@@ -395,7 +395,7 @@ impl RebuildRun {
         // this run's builder; their old files go before the app can add any to this one.
         let carried = if opts.message.as_ref().is_some_and(|message| !message.trim().is_empty()) { opts.carried_notes.as_slice() } else { &[] };
         let left = notes::take_uncarried(&notes::notes_dir(&ws.inbox_dir()), carried);
-        craft_anything_engine::inbox::clear_activity(&ws.inbox_dir());
+        snipe_anything_engine::inbox::clear_activity(&ws.inbox_dir());
         if !left.is_empty() {
             left_notes_are_a_request(&mut ws);
         }
@@ -433,7 +433,7 @@ impl RebuildRun {
                 let mut ctx = ctx;
                 let mut ws = ws;
                 // A clone can run for hours: keep the computer from sleeping until it ends.
-                let awake = craft_anything_platform::keep_awake();
+                let awake = snipe_anything_platform::keep_awake();
                 let _here = self_check::BuildingHere::new(&ws.root);
                 let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                     ctx.load_asset_keys(&key_store);
@@ -607,7 +607,7 @@ impl RebuildRun {
 
     /// The file with all of it.
     pub fn activity_log(&self) -> PathBuf {
-        self.root.join(craft_anything_engine::workspace::ACTIVITY_LOG)
+        self.root.join(snipe_anything_engine::workspace::ACTIVITY_LOG)
     }
 
     pub fn preview_url(&self) -> Option<String> {
@@ -632,7 +632,7 @@ pub fn preview(ws: &Workspace) -> Result<StaticServer, ToolError> {
 /// Deep mode on a program requires decompiling, so a build turn that ends without the builder
 /// ever having decompiled in this project gets [`DECOMPILE_FIRST`] (once per run). A decompile in
 /// an earlier run counts: each request from the person starts a new run.
-fn needs_decompile_reminder(deep: bool, manifest: &craft_anything_engine::workspace::Manifest) -> bool {
+fn needs_decompile_reminder(deep: bool, manifest: &snipe_anything_engine::workspace::Manifest) -> bool {
     deep && matches!(manifest.target, TargetRef::Local { .. }) && !manifest.decompiled
 }
 
@@ -782,7 +782,7 @@ impl Worker {
     fn call(&self, tool: &str, params: Value) -> Result<ToolOutput, ToolError> {
         self.stop.check()?;
         // The person started this run for this target, which is the consent for opening it.
-        let opts = CallOptions::new(Caller::Ui).with_consent(craft_anything_engine::Consent::Granted).with_cancel(self.stop.clone());
+        let opts = CallOptions::new(Caller::Ui).with_consent(snipe_anything_engine::Consent::Granted).with_cancel(self.stop.clone());
         // Said as it happens, so a long step shows what it's doing and the feed counts it.
         let call_id = format!("run-{tool}");
         self.emit(RunEvent::Agent(AgentEvent::ToolStarted { call_id: call_id.clone(), tool: tool.to_string(), input: Value::Null }));
@@ -800,11 +800,11 @@ impl Worker {
     fn load_asset_keys(&mut self, store: &crate::KeyStore) {
         let mut session = self.engine.session();
         session.label("Load the asset keys");
-        let providers = session.ext.get::<craft_anything_engines::assets::AssetProviders>().map(|p| p.as_ref().clone()).unwrap_or_default();
+        let providers = session.ext.get::<snipe_anything_engines::assets::AssetProviders>().map(|p| p.as_ref().clone()).unwrap_or_default();
         let keys = self.engine.load_asset_keys(&mut session, || crate::keys::asset_keys(store, &providers));
         // The brief offers the built-in models and the person's configured ComfyUI server.
         self.assets = session.settings.assets.comfyui_ready()
-            || craft_anything_engines::assets::AssetProviders::built_in().ids().into_iter().any(|id| keys.get(id).is_some());
+            || snipe_anything_engines::assets::AssetProviders::built_in().ids().into_iter().any(|id| keys.get(id).is_some());
     }
 
     /// The engine whose session the app shows: the app's, beside a run with an engine of its own.
@@ -863,7 +863,7 @@ impl Worker {
         // A note taken before the person asked something carries no answer for it; put the
         // remaining ones before the notes so the builder has both in this turn.
         let extra: Vec<AskedQuestion> =
-            craft_anything_engine::questions::untold(ws, deep).into_iter().filter(|q| !attached.iter().any(|a| same_question(a, q))).collect();
+            snipe_anything_engine::questions::untold(ws, deep).into_iter().filter(|q| !attached.iter().any(|a| same_question(a, q))).collect();
         let mut questions = attached;
         questions.extend(extra);
         let context = just_asked(&questions);
@@ -881,7 +881,7 @@ impl Worker {
         };
         let stop = self.stop.clone();
         Arc::new(move |tool: &str, input: &Value| {
-            let r = craft_anything_engine::tools::interaction_tools::approve_with(
+            let r = snipe_anything_engine::tools::interaction_tools::approve_with(
                 Some(Inbox::new(inbox.clone())),
                 auto_mode,
                 clean_room,
@@ -926,7 +926,7 @@ impl Worker {
             cost_totals: Some(crate::cli_agents::claude_cost::path_in(&config_dir)),
             resume: ws.manifest.agent_session_for_mode(&entry.config.model, deep).map(str::to_string),
             preamble: Some(
-                "You work inside Craft Anything for a person who doesn't code. The message below is your task.
+                "You work inside Snipe Anything for a person who doesn't code. The message below is your task.
 
 "
                 .into(),
@@ -1010,7 +1010,7 @@ impl Worker {
         // have moved it to another stack, which the recorded one doesn't show. An API builder over
         // SSH builds here, so only a coding agent on the other computer skips it.
         if !study::tools_run_remotely(remote, api.is_some()) && stacks::toolchain_in(&ws.app_dir()).is_none() {
-            missing_program_stop(&ws.manifest.stack, |p| craft_anything_platform::which(p).is_some(), craft_anything_platform::in_flatpak())?;
+            missing_program_stop(&ws.manifest.stack, |p| snipe_anything_platform::which(p).is_some(), snipe_anything_platform::in_flatpak())?;
         }
         let api_resumed = api.as_ref().is_some_and(crate::agent::ApiConversation::resumed);
         let kept = KeptHistory { in_mode: kept_without_api.in_mode || api_resumed, elsewhere: kept_without_api.elsewhere };
@@ -1073,7 +1073,7 @@ impl Worker {
             assets: self.assets,
             image_model: image_model.as_deref(),
             sees_pictures,
-            sandboxed: craft_anything_platform::in_flatpak() && !study::tools_run_remotely(remote, api_loop),
+            sandboxed: snipe_anything_platform::in_flatpak() && !study::tools_run_remotely(remote, api_loop),
         };
         // The project's settings as they are now, for an agent that carries on its session.
         let now = || kind.follow_up_sections(&cx).iter().map(|s| format!("\n\n{s}")).collect::<String>() + &pictures_reminder(ws, sees_pictures);
@@ -1100,7 +1100,7 @@ impl Worker {
         });
         // "Just ask" runs apart from the builder's session, and the person's message may follow on from it (#857).
         let new_request = opts.message.as_deref().is_some_and(|m| !m.trim().is_empty());
-        let mut asked = if new_request { craft_anything_engine::questions::untold(ws, deep) } else { Vec::new() };
+        let mut asked = if new_request { snipe_anything_engine::questions::untold(ws, deep) } else { Vec::new() };
         let just_asked = just_asked(&asked);
         prompt.insert_str(0, &just_asked);
         fresh = fresh.map(|f| format!("{just_asked}{f}"));
@@ -1164,7 +1164,7 @@ impl Worker {
                 // failed may not have told it at all.
                 let told = std::mem::take(&mut asked);
                 if !told.is_empty()
-                    && let Err(e) = craft_anything_engine::questions::mark_told(ws, &told)
+                    && let Err(e) = snipe_anything_engine::questions::mark_told(ws, &told)
                 {
                     log::warn!("couldn't record which questions the builder was told: {}", e.message);
                 }
@@ -1398,7 +1398,7 @@ impl Worker {
             Ok(m) if m.len() > MAX_KEPT_SESSION => Err(format!("it's over {} MB", MAX_KEPT_SESSION / 1_000_000)),
             Ok(_) => std::fs::read(&from)
                 .map_err(|e| e.to_string())
-                .and_then(|b| craft_anything_platform::fs::write_atomic_private(&ws.agent_session_path(), &b).map_err(|e| e.message)),
+                .and_then(|b| snipe_anything_platform::fs::write_atomic_private(&ws.agent_session_path(), &b).map_err(|e| e.message)),
             Err(e) => Err(e.to_string()),
         };
         if let Err(why) = kept {
@@ -1626,7 +1626,7 @@ impl Worker {
                     // Our own loop asks before tools that need consent. The Build tools are the
                     // builder's job (they apply the approval policy themselves); nothing else runs.
                     AgentEvent::ConsentNeeded { call_id, tool, .. } => {
-                        if self.engine.registry().get(tool).is_some_and(|s| s.toolset == craft_anything_engine::Toolset::Build) {
+                        if self.engine.registry().get(tool).is_some_and(|s| s.toolset == snipe_anything_engine::Toolset::Build) {
                             agent.answer_consent(call_id, true);
                         } else {
                             // Nobody was asked: say so, or the model invents a reason (#1938).
@@ -1635,7 +1635,7 @@ impl Worker {
                     }
                     // Decided on the tool's own id (its CLI and `mcp__…__` names included).
                     AgentEvent::ToolStarted { tool, .. }
-                        if self.engine.registry().canonical(tool) == Some(craft_anything_engine::tools::native_function::PSEUDOCODE_TOOL) =>
+                        if self.engine.registry().canonical(tool) == Some(snipe_anything_engine::tools::native_function::PSEUDOCODE_TOOL) =>
                     {
                         ws.manifest.decompiled = true
                     }
@@ -1711,7 +1711,7 @@ impl Worker {
         let taken = std::mem::take(&mut self.taken_in_turn);
         let questions: Vec<AskedQuestion> = taken.iter().flat_map(|n| n.questions.iter().cloned()).collect();
         if !questions.is_empty()
-            && let Err(e) = craft_anything_engine::questions::mark_untold(ws, &questions)
+            && let Err(e) = snipe_anything_engine::questions::mark_untold(ws, &questions)
         {
             log::warn!("couldn't record that the builder's lost conversation was told questions: {}", e.message);
         }
@@ -1747,7 +1747,7 @@ impl Worker {
         for n in read {
             // The agent's hook took the note, so the Just-ask answers in its text were told.
             if !n.questions.is_empty()
-                && let Err(e) = craft_anything_engine::questions::mark_told(ws, &n.questions)
+                && let Err(e) = snipe_anything_engine::questions::mark_told(ws, &n.questions)
             {
                 log::warn!("couldn't record which questions the builder was told: {}", e.message);
             }
@@ -1803,7 +1803,7 @@ fn left_notes_are_a_request(ws: &mut Workspace) {
 
 /// Read the investigation again after the builder's tools changed it; a view refresh, so a failure
 /// is only logged.
-fn refresh_investigation(session: &mut craft_anything_engine::Session, ws: &Workspace) {
+fn refresh_investigation(session: &mut snipe_anything_engine::Session, ws: &Workspace) {
     let project = session.project.clone().filter(|project| project.root == ws.investigation_dir());
     if let Some(project) = project
         && let Err(error) = session.open_project(project)
@@ -1816,7 +1816,7 @@ fn refresh_investigation(session: &mut craft_anything_engine::Session, ws: &Work
 /// on Ghidra, #1714): each wait's line once per change, as the one-time analysis is shown.
 fn newly_said(inbox: &Path, said: &mut HashMap<String, String>) -> Vec<String> {
     let mut lines = Vec::new();
-    for (wait, line) in craft_anything_engine::inbox::activity(inbox) {
+    for (wait, line) in snipe_anything_engine::inbox::activity(inbox) {
         if said.get(&wait) != Some(&line) {
             said.insert(wait, line.clone());
             lines.push(line);
@@ -1952,7 +1952,7 @@ fn kept_session(ws: &Workspace) -> Option<String> {
 }
 
 /// What an API-backend builder is told first: its tools differ from an agent app's.
-const API_BUILDER: &str = "Your tools: build_files_list, build_files_search, build_file_read, build_file_write and build_file_edit for the project's files (paths relative to the project folder, e.g. app/src/main.rs), and build_command_run for commands, which run in app/ (never start dev servers or watchers). Where the steps below mention Read, Write, Edit or Bash, use these. For the checklist step use build_checklist (the same shape as TodoWrite: todos with content, activeForm and status) and call it again as you go. Ask the person with core_person_ask only when a choice really changes the result. Other Craft Anything tools are available too; enable a toolset with enable_toolset when you need it. rebuild_check isn't available in this loop: Craft Anything checks your build after each turn instead.";
+const API_BUILDER: &str = "Your tools: build_files_list, build_files_search, build_file_read, build_file_write and build_file_edit for the project's files (paths relative to the project folder, e.g. app/src/main.rs), and build_command_run for commands, which run in app/ (never start dev servers or watchers). Where the steps below mention Read, Write, Edit or Bash, use these. For the checklist step use build_checklist (the same shape as TodoWrite: todos with content, activeForm and status) and call it again as you go. Ask the person with core_person_ask only when a choice really changes the result. Other Snipe Anything tools are available too; enable a toolset with enable_toolset when you need it. rebuild_check isn't available in this loop: Snipe Anything checks your build after each turn instead.";
 
 /// Added to the API loop's note for a builder that can't look at pictures.
 const BLIND_BUILDER: &str = " You can't look at pictures: use capture/README.md, capture/capture.json and the evidence instead.";
@@ -2002,7 +2002,7 @@ pub fn builder_backend(cfg: &crate::AiConfig, named: Option<&str>) -> Result<cra
     if let Some(n) = named {
         let Some(entry) = cfg.get(n) else {
             return Err(
-                ToolError::invalid(format!("No AI backend named {n:?}")).with_remediation("See `craft-anything-cli ai list`, or add one in Settings → AI.")
+                ToolError::invalid(format!("No AI backend named {n:?}")).with_remediation("See `snipe-anything-cli ai list`, or add one in Settings → AI.")
             );
         };
         if !entry.config.enabled {

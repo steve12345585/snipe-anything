@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Build and package Craft Anything for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Build and package Snipe Anything for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
-#   $DIST/craft-anything-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
-#   $DIST/craft-anything-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
-#   $DIST/craft-anything-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
-#   $DIST/craft-anything-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
-#   $DIST/craft-anything-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
+#   $DIST/snipe-anything-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
+#   $DIST/snipe-anything-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
+#   $DIST/snipe-anything-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
+#   $DIST/snipe-anything-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
+#   $DIST/snipe-anything-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
 #
-# craft-anything-cli is built and shipped next to craft-anything once apps/craft-anything-cli exists.
+# snipe-anything-cli is built and shipped next to snipe-anything once apps/snipe-anything-cli exists.
 #
 # Usage: packaging/linux/package.sh [--skip-build] [--formats "appimage deb rpm tar"]
 #
@@ -23,7 +23,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.craft-anything
+APP_ID=com.snipebrowser.snipe-anything
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -42,27 +42,28 @@ ARCH="${CROSS_ARCH:-$(uname -m)}"
 case "$ARCH" in
   riscv64) DEB_ARCH=riscv64 ;;
   x86_64) DEB_ARCH=amd64 ;;
+  i686 | i386) DEB_ARCH=i386 ;;
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export CRAFT_ANYTHING_MAINTAINER="${CRAFT_ANYTHING_MAINTAINER:-Craft Anything maintainers <craft-anything@storyteller.ai>}"
+export SNIPE_ANYTHING_MAINTAINER="${SNIPE_ANYTHING_MAINTAINER:-Snipe Anything maintainers <snipe-anything@snipebrowser.com>}"
 IS_NIGHTLY=0
-if [[ "${CRAFT_ANYTHING_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
+if [[ "${SNIPE_ANYTHING_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
   IS_NIGHTLY=1
-  export CRAFT_ANYTHING_BUILD_CHANNEL=nightly-v1
-  export CRAFT_ANYTHING_OVERRIDE_VERSION="$VERSION"
+  export SNIPE_ANYTHING_BUILD_CHANNEL=nightly-v1
+  export SNIPE_ANYTHING_OVERRIDE_VERSION="$VERSION"
 fi
-BASENAME="craft-anything-$VERSION-linux-$ARCH"
+BASENAME="snipe-anything-$VERSION-linux-$ARCH"
 
 if [[ -n "$ARCH_TAR_DIR" && "$IS_NIGHTLY" != 1 ]]; then
   echo "error: --arch-tar-dir is only for Nightly builds" >&2
   exit 2
 fi
 
-echo "==> Craft Anything $VERSION for Linux $ARCH ($FORMATS; ${BINS[*]}; channel=${CRAFT_ANYTHING_BUILD_CHANNEL:-stable})"
+echo "==> Snipe Anything $VERSION for Linux $ARCH ($FORMATS; ${BINS[*]}; channel=${SNIPE_ANYTHING_BUILD_CHANNEL:-stable})"
 
 if [[ "$SKIP_BUILD" = 0 ]]; then
-  (cd "$ROOT" && cargo build --release --locked "${CARGO_PKGS[@]}" ${CROSS_TARGET:+--target "$CROSS_TARGET"})
+  (cd "$ROOT" && cargo build --release "${CARGO_PKGS[@]}" ${CROSS_TARGET:+--target "$CROSS_TARGET"})
 fi
 BIN="$CARGO_TARGET_DIR/${CROSS_TARGET:+$CROSS_TARGET/}release"
 WORK="$CARGO_TARGET_DIR/linux-package"
@@ -76,17 +77,17 @@ for bin in "${BINS[@]}"; do
 done
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 if [[ "$IS_NIGHTLY" = 1 ]]; then
-  sed -e 's|^StartupWMClass=.*|StartupWMClass=ai.storyteller.craft-anything.nightly-v1|' \
+  sed -e 's|^StartupWMClass=.*|StartupWMClass=com.snipebrowser.snipe-anything.nightly-v1|' \
       "$STAGE/usr/share/applications/$APP_ID.desktop" >"$STAGE/usr/share/applications/$APP_ID.desktop.tmp"
   mv "$STAGE/usr/share/applications/$APP_ID.desktop.tmp" "$STAGE/usr/share/applications/$APP_ID.desktop"
 fi
 mkdir -p "$STAGE/usr/share/metainfo"
-sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$CRAFT_ANYTHING_BUILD_DATE/g" \
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$SNIPE_ANYTHING_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/usr/share/icons/"
-mkdir -p "$STAGE/usr/share/doc/craft-anything"
-copy_docs "$STAGE/usr/share/doc/craft-anything"
+mkdir -p "$STAGE/usr/share/doc/snipe-anything"
+copy_docs "$STAGE/usr/share/doc/snipe-anything"
 
 if command -v desktop-file-validate >/dev/null; then
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"
@@ -120,18 +121,18 @@ if has deb || has rpm; then
   export VERSION
   export NFPM_ARCH="$DEB_ARCH"
   NFPM_STAGE="$STAGE"
-  export NFPM_NAME="craft-anything"
-  export NFPM_BIN="craft-anything"
-  export NFPM_CLI="craft-anything-cli"
+  export NFPM_NAME="snipe-anything"
+  export NFPM_BIN="snipe-anything"
+  export NFPM_CLI="snipe-anything-cli"
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     NIGHTLY_DESK_ID="$APP_ID.nightly-v1"
-    export NFPM_NAME="craft-anything-nightly"
-    export NFPM_BIN="craft-anything-nightly"
-    export NFPM_CLI="craft-anything-nightly-cli"
+    export NFPM_NAME="snipe-anything-nightly"
+    export NFPM_BIN="snipe-anything-nightly"
+    export NFPM_CLI="snipe-anything-nightly-cli"
     NFPM_STAGE="$WORK/nfpm-root"
     rm -rf "$NFPM_STAGE"
     cp -R "$STAGE" "$NFPM_STAGE"
-    install -Dm755 "$NFPM_STAGE/usr/bin/craft-anything" "$NFPM_STAGE/usr/lib/craft-anything-nightly/craft-anything"
+    install -Dm755 "$NFPM_STAGE/usr/bin/snipe-anything" "$NFPM_STAGE/usr/lib/snipe-anything-nightly/snipe-anything"
     cat >"$NFPM_STAGE/usr/bin/$NFPM_BIN" <<'WRAPPER'
 #!/bin/sh
 # Start the Nightly GUI with this channel's own launch profile, so an installed nightly never
@@ -140,48 +141,48 @@ set -eu
 case "${1-}" in
   # The Launcher already named the profile (its version query does too); never pass it twice. A
   # plain version query answers without touching any profile.
-  --launch-profile | --version | -V) exec /usr/lib/craft-anything-nightly/craft-anything "$@" ;;
+  --launch-profile | --version | -V) exec /usr/lib/snipe-anything-nightly/snipe-anything "$@" ;;
 esac
 profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}"
-exec /usr/lib/craft-anything-nightly/craft-anything \
-  --launch-profile nightly-v1 --profile-root "$profile_base/craft-anything-nightly" -- "$@"
+exec /usr/lib/snipe-anything-nightly/snipe-anything \
+  --launch-profile nightly-v1 --profile-root "$profile_base/snipe-anything-nightly" -- "$@"
 WRAPPER
     chmod 755 "$NFPM_STAGE/usr/bin/$NFPM_BIN"
-    rm -f "$NFPM_STAGE/usr/bin/craft-anything"
+    rm -f "$NFPM_STAGE/usr/bin/snipe-anything"
     if [[ "$HAS_CLI" = 1 ]]; then
-      install -m755 "$NFPM_STAGE/usr/bin/craft-anything-cli" "$NFPM_STAGE/usr/lib/craft-anything-nightly/craft-anything-cli"
+      install -m755 "$NFPM_STAGE/usr/bin/snipe-anything-cli" "$NFPM_STAGE/usr/lib/snipe-anything-nightly/snipe-anything-cli"
       cat >"$NFPM_STAGE/usr/bin/$NFPM_CLI" <<'CLI_WRAPPER'
 #!/bin/sh
 # The Nightly CLI keeps its settings in the same channel folder as the GUI.
 set -eu
-if [ "${CRAFT_ANYTHING_CONFIG_DIR+x}" != x ]; then
+if [ "${SNIPE_ANYTHING_CONFIG_DIR+x}" != x ]; then
   profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}"
-  CRAFT_ANYTHING_CONFIG_DIR="$profile_base/craft-anything-nightly"
-  export CRAFT_ANYTHING_CONFIG_DIR
+  SNIPE_ANYTHING_CONFIG_DIR="$profile_base/snipe-anything-nightly"
+  export SNIPE_ANYTHING_CONFIG_DIR
 fi
-exec /usr/lib/craft-anything-nightly/craft-anything-cli "$@"
+exec /usr/lib/snipe-anything-nightly/snipe-anything-cli "$@"
 CLI_WRAPPER
       chmod 755 "$NFPM_STAGE/usr/bin/$NFPM_CLI"
-      rm -f "$NFPM_STAGE/usr/bin/craft-anything-cli"
+      rm -f "$NFPM_STAGE/usr/bin/snipe-anything-cli"
     fi
-    mv "$NFPM_STAGE/usr/share/doc/craft-anything" "$NFPM_STAGE/usr/share/doc/$NFPM_NAME"
-    sed -e "s#^Exec=craft-anything\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
-        -e "s|^TryExec=craft-anything$|TryExec=$NFPM_BIN|" \
+    mv "$NFPM_STAGE/usr/share/doc/snipe-anything" "$NFPM_STAGE/usr/share/doc/$NFPM_NAME"
+    sed -e "s#^Exec=snipe-anything\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
+        -e "s|^TryExec=snipe-anything$|TryExec=$NFPM_BIN|" \
         -e "s|^Icon=$APP_ID$|Icon=$NIGHTLY_DESK_ID|" \
-        -e "s|^Name=Craft Anything$|Name=Craft Anything Nightly|" \
+        -e "s|^Name=Snipe Anything$|Name=Snipe Anything Nightly|" \
         -e '/^MimeType=/d' \
         "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop" >"$NFPM_STAGE/usr/share/applications/$NIGHTLY_DESK_ID.desktop"
     rm -f "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop"
     sed -e "s|<id>$APP_ID</id>|<id>$NIGHTLY_DESK_ID</id>|g" \
-        -e "s|<name>Craft Anything</name>|<name>Craft Anything Nightly</name>|g" \
+        -e "s|<name>Snipe Anything</name>|<name>Snipe Anything Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$NIGHTLY_DESK_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$NIGHTLY_DESK_ID</icon>|g" \
-        -e "s|<binary>craft-anything</binary>|<binary>$NFPM_BIN</binary>|g" \
-        -e "s|<binary>craft-anything-cli</binary>|<binary>$NFPM_CLI</binary>|g" \
+        -e "s|<binary>snipe-anything</binary>|<binary>$NFPM_BIN</binary>|g" \
+        -e "s|<binary>snipe-anything-cli</binary>|<binary>$NFPM_CLI</binary>|g" \
         "$NFPM_STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" >"$NFPM_STAGE/usr/share/metainfo/$NIGHTLY_DESK_ID.metainfo.xml"
     rm -f "$NFPM_STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
     rm -rf "$NFPM_STAGE/usr/share/icons/hicolor"
-    NIGHTLY_ICON="$ROOT/assets/app-icon/craft-anything-nightly.png"
+    NIGHTLY_ICON="$ROOT/assets/app-icon/snipe-anything-nightly.png"
     [[ -f "$NIGHTLY_ICON" ]] || NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
     install -Dm644 "$NIGHTLY_ICON" \
       "$NFPM_STAGE/usr/share/icons/hicolor/256x256/apps/$NIGHTLY_DESK_ID.png"
@@ -202,7 +203,7 @@ fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
 if has appimage; then
-  APPDIR="$WORK/Craft Anything.AppDir"
+  APPDIR="$WORK/Snipe Anything.AppDir"
   cp -R "$STAGE" "$APPDIR"
   mv "$APPDIR/usr/share/doc" "$WORK/doc-unused"
   if [[ "$IS_NIGHTLY" = 1 ]]; then
@@ -216,27 +217,27 @@ APPDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 case "${1-}" in
   # The Launcher already named the profile (its version query does too); never pass it twice. A
   # plain version query answers without touching any profile.
-  --launch-profile | --version | -V) exec "$APPDIR/usr/bin/craft-anything" "$@" ;;
+  --launch-profile | --version | -V) exec "$APPDIR/usr/bin/snipe-anything" "$@" ;;
 esac
 profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}"
-exec "$APPDIR/usr/bin/craft-anything" \
-  --launch-profile nightly-v1 --profile-root "$profile_base/craft-anything-nightly" -- "$@"
+exec "$APPDIR/usr/bin/snipe-anything" \
+  --launch-profile nightly-v1 --profile-root "$profile_base/snipe-anything-nightly" -- "$@"
 APPRUN
     chmod 755 "$APPDIR/AppRun"
     sed -e "s|^Icon=$APP_ID$|Icon=$APPIMAGE_ID|" \
-        -e "s|^Name=Craft Anything$|Name=Craft Anything Nightly|" \
+        -e "s|^Name=Snipe Anything$|Name=Snipe Anything Nightly|" \
         -e '/^MimeType=/d' \
         "$APPDIR/usr/share/applications/$APP_ID.desktop" >"$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop"
     rm -f "$APPDIR/usr/share/applications/$APP_ID.desktop"
     cp "$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop" "$APPDIR/$APPIMAGE_ID.desktop"
     sed -e "s|<id>$APP_ID</id>|<id>$APPIMAGE_ID</id>|g" \
-        -e "s|<name>Craft Anything</name>|<name>Craft Anything Nightly</name>|g" \
+        -e "s|<name>Snipe Anything</name>|<name>Snipe Anything Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$APPIMAGE_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$APPIMAGE_ID</icon>|g" \
         "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml" >"$APPDIR/usr/share/metainfo/$APPIMAGE_ID.metainfo.xml"
     rm -f "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml"
     rm -rf "$APPDIR/usr/share/icons/hicolor"
-    NIGHTLY_ICON="$ROOT/assets/app-icon/craft-anything-nightly.png"
+    NIGHTLY_ICON="$ROOT/assets/app-icon/snipe-anything-nightly.png"
     [[ -f "$NIGHTLY_ICON" ]] || NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
     install -Dm644 "$NIGHTLY_ICON" \
       "$APPDIR/usr/share/icons/hicolor/256x256/apps/$APPIMAGE_ID.png"
@@ -300,11 +301,11 @@ APPRUN
   # file and fetch only the blocks that changed in a newer release, through the .zsync published
   # next to each AppImage on GitHub Releases. `latest` is the newest published release that is
   # not a pre-release. A fork's builds point at its own releases through GITHUB_REPOSITORY.
-  REPO="${GITHUB_REPOSITORY:-storytold/craft-anything}"
+  REPO="${GITHUB_REPOSITORY:-steve12345585/snipe-anything}"
   if [[ "$IS_NIGHTLY" = 0 ]]; then
-    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|craft-anything-*-linux-$ARCH.AppImage.zsync"
+    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|snipe-anything-*-linux-$ARCH.AppImage.zsync"
   else
-    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest-pre|craft-anything-*-linux-$ARCH.AppImage.zsync"
+    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest-pre|snipe-anything-*-linux-$ARCH.AppImage.zsync"
   fi
   # Extract-and-run: works without FUSE (containers, CI). The output embeds the static runtime,
   # so users don't need libfuse2 either. With zsyncmake on the host (CI installs the zsync

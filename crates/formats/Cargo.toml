@@ -1,6 +1,6 @@
 [package]
-name = "craft-anything-formats"
-description = "Pure, standalone file-format parsers for Craft Anything (no workspace dependencies)"
+name = "snipe-anything-formats"
+description = "Pure, standalone file-format parsers for Snipe Anything (no workspace dependencies)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -52,4 +52,4 @@ texture2ddecoder = "0.1.2"
 [dev-dependencies]
 wasmparser = { workspace = true }
 wasmprinter = { workspace = true }
-craft-anything-testkit = { workspace = true }
+snipe-anything-testkit = { workspace = true }

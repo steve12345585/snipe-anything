@@ -6,9 +6,9 @@ use crate::i18n::tr;
 use crate::state::{MakeDraft, Screen};
 use crate::theme::{self, Tokens};
 use crate::{CraftApp, Pick, icons, widgets};
-use craft_anything_engine::Mode;
-use craft_anything_engine::tools::web_common;
-use craft_anything_engine::workspace::{ExistingFiles, Status, TargetRef};
+use snipe_anything_engine::Mode;
+use snipe_anything_engine::tools::web_common;
+use snipe_anything_engine::workspace::{ExistingFiles, Status, TargetRef};
 use egui::{RichText, Sense, Ui, Vec2};
 
 const SUGGESTIONS_WEB: &[&str] = &["Recreate this website", "Recreate it with darker colours"];
@@ -61,10 +61,10 @@ pub fn resolve_target(d: &MakeDraft) -> TargetRef {
 }
 
 /// A game is being copied or made, so it's built with a game engine ("Build with").
-pub fn is_game(kinds: &craft_anything_ai::rebuild::KindRegistry, d: &MakeDraft) -> bool {
-    use craft_anything_ai::rebuild::GameKind;
+pub fn is_game(kinds: &snipe_anything_ai::rebuild::KindRegistry, d: &MakeDraft) -> bool {
+    use snipe_anything_ai::rebuild::GameKind;
     if let Some(stack) = own_stack(kinds, d) {
-        return craft_anything_engines::game::Builder::from_stack(stack).is_some();
+        return snipe_anything_engines::game::Builder::from_stack(stack).is_some();
     }
     d.found.is_some()
         || (d.game && matches!(d.target, TargetRef::Local { .. }))
@@ -73,7 +73,7 @@ pub fn is_game(kinds: &craft_anything_ai::rebuild::KindRegistry, d: &MakeDraft) 
 
 /// What the person's own files are built with, when they're the app and the request names no
 /// other stack (the run decides the same way: `project::first_stack`).
-pub fn own_stack<'a>(kinds: &craft_anything_ai::rebuild::KindRegistry, d: &'a MakeDraft) -> Option<&'a str> {
+pub fn own_stack<'a>(kinds: &snipe_anything_ai::rebuild::KindRegistry, d: &'a MakeDraft) -> Option<&'a str> {
     let own = d.existing == Some(ExistingFiles::Edit) && kinds.named(&d.request, &resolve_target(d)).is_none();
     d.folder_stack.as_deref().filter(|_| own)
 }
@@ -301,7 +301,7 @@ fn extracted_by(app: &mut CraftApp, ui: &mut Ui) {
     let choices: Vec<String> = app
         .backends
         .iter()
-        .filter(|b| b.enabled && b.kind != craft_anything_ai::BackendKind::AgentCli && !app.missing_key.contains(&b.name))
+        .filter(|b| b.enabled && b.kind != snipe_anything_ai::BackendKind::AgentCli && !app.missing_key.contains(&b.name))
         .map(|b| b.name.clone())
         .collect();
     if !app.settings.deep_mode || !matches!(app.state.make.target, TargetRef::Local { .. }) || (choices.is_empty() && app.extractor.is_none()) {
@@ -342,7 +342,7 @@ fn extracted_by(app: &mut CraftApp, ui: &mut Ui) {
             .color(t.text_faint),
     );
     if let Some(p) = pick {
-        app.set_role(craft_anything_ai::Role::Extractor, p);
+        app.set_role(snipe_anything_ai::Role::Extractor, p);
     }
 }
 
@@ -494,7 +494,7 @@ fn sign_in(app: &mut CraftApp, ui: &mut Ui, url: Option<&str>, from_request: boo
             let hint = tr(if saved {
                 "The window opens with the saved sign-in; what you leave when you close it replaces it. To use another account, sign out on the site there first."
             } else {
-                "A browser window opens: sign in there yourself, then close it. Craft Anything never sees your password. The sign-in is kept on this computer and used when this site is studied."
+                "A browser window opens: sign in there yourself, then close it. Snipe Anything never sees your password. The sign-in is kept on this computer and used when this site is studied."
             });
             let free = app.creating.is_none();
             let busy = tr("Wait until the new project is made.");
@@ -545,7 +545,7 @@ fn look_inside(app: &mut CraftApp, ui: &mut Ui) {
     let t = Tokens::get(ui.ctx());
     // The app's one setting (the title bar's switch), not this project's: said where it's chosen.
     ui.horizontal_wrapped(|ui| {
-        ui.label(RichText::new(tr("How closely may Craft Anything look at it?")).size(theme::BODY).color(t.text_dim));
+        ui.label(RichText::new(tr("How closely may Snipe Anything look at it?")).size(theme::BODY).color(t.text_dim));
         ui.label(RichText::new(tr("For everything you make, like the switch in the title bar.")).size(theme::SMALL).color(t.text_faint));
     });
     ui.add_space(theme::space::SM);
@@ -554,13 +554,13 @@ fn look_inside(app: &mut CraftApp, ui: &mut Ui) {
         widgets::Tile {
             icon: "shield-check",
             label: "Clean room",
-            blurb: "Nothing inside it is read; Craft Anything works from what you can see. Your version gets its own art.",
+            blurb: "Nothing inside it is read; Snipe Anything works from what you can see. Your version gets its own art.",
             on: !deep,
         },
         widgets::Tile {
             icon: "microscope",
             label: "Deep",
-            blurb: "Craft Anything reads its code and files with every tool it has. For your private use.",
+            blurb: "Snipe Anything reads its code and files with every tool it has. For your private use.",
             on: deep,
         },
     ];
@@ -658,7 +658,7 @@ fn reach_choice(app: &mut CraftApp, ui: &mut Ui) {
 
 /// Time since `ms` in plain words.
 pub fn ago(ms: u64) -> String {
-    let now = craft_anything_engine::inbox::now_ms();
+    let now = snipe_anything_engine::inbox::now_ms();
     let s = now.saturating_sub(ms) / 1000;
     match s {
         0..=59 => tr("just now"),
@@ -671,7 +671,7 @@ pub fn ago(ms: u64) -> String {
 
 /// A project's status as the app shows it: waiting its turn, interrupted (its run stopped
 /// part-way: the app or the computer closed), or the one it saved. (label, text, fill).
-pub fn status_shown(app: &CraftApp, ws: &craft_anything_engine::workspace::Workspace, t: &Tokens) -> (&'static str, egui::Color32, egui::Color32) {
+pub fn status_shown(app: &CraftApp, ws: &snipe_anything_engine::workspace::Workspace, t: &Tokens) -> (&'static str, egui::Color32, egui::Color32) {
     let s = ws.manifest.status;
     let (label, look) = if app.asking.contains(&ws.root) {
         ("Needs you", Status::NeedsYou)
@@ -696,8 +696,8 @@ pub fn status_colors(t: &Tokens, s: Status) -> (egui::Color32, egui::Color32) {
 }
 
 /// A project's icon: a game (built with a game engine), a website, an app, or something new.
-pub fn project_icon(m: &craft_anything_engine::workspace::Manifest) -> &'static str {
-    if craft_anything_engines::game::Builder::from_stack(&m.stack).is_some() {
+pub fn project_icon(m: &snipe_anything_engine::workspace::Manifest) -> &'static str {
+    if snipe_anything_engines::game::Builder::from_stack(&m.stack).is_some() {
         return "puzzle";
     }
     match m.target {
@@ -714,7 +714,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn no_update_installs_while_a_sign_in_window_is_open() {
-        let mut app = crate::demo::app(crate::demo::engine(craft_anything_engine::Mode::Beginner, true));
+        let mut app = crate::demo::app(crate::demo::engine(snipe_anything_engine::Mode::Beginner, true));
         assert!(app.safe_to_install());
         app.signing_in = Some(1);
         assert!(!app.safe_to_install(), "installing closes the app before the sign-in is saved");
@@ -735,8 +735,8 @@ mod tests {
     #[test]
     fn the_persons_own_files_say_whether_it_is_a_game() {
         use crate::engine_ui::chosen;
-        use craft_anything_engines::game::Builder;
-        let kinds = craft_anything_ai::rebuild::KindRegistry::built_in();
+        use snipe_anything_engines::game::Builder;
+        let kinds = snipe_anything_ai::rebuild::KindRegistry::built_in();
         let own = |stack: Option<&str>, request: &str| MakeDraft {
             folder_stack: stack.map(str::to_string),
             existing: Some(ExistingFiles::Edit),

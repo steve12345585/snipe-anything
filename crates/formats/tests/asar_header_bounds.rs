@@ -1,4 +1,4 @@
-use craft_anything_formats::asar;
+use snipe_anything_formats::asar;
 
 #[test]
 fn the_declared_header_must_fit_in_the_file() {

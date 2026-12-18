@@ -1,5 +1,5 @@
-use craft_anything_formats::solana;
-use craft_anything_testkit::Buf;
+use snipe_anything_formats::solana;
+use snipe_anything_testkit::Buf;
 
 const LIMIT: usize = 400_000;
 

@@ -2,14 +2,14 @@
 
 use crate::model::{Delta, Stop, TurnResult};
 use crate::requests::{Call, Count, Reported};
-use craft_anything_evidence::{ErrorCode, ToolError};
-use craft_anything_platform::retry;
+use snipe_anything_evidence::{ErrorCode, ToolError};
+use snipe_anything_platform::retry;
 use serde_json::Value;
 use std::io::{BufRead, BufReader, Read};
 use std::time::{Duration, Instant};
 
 /// Generic, non-identifying User-Agent.
-pub const USER_AGENT: &str = "CraftAnything-dev";
+pub const USER_AGENT: &str = "Snipe Anything-dev";
 
 /// An agent for model calls: generous body time (streams can run for many minutes), bounded
 /// connect and first-byte waits.

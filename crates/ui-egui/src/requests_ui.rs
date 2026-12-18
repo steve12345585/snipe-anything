@@ -5,8 +5,8 @@ use crate::i18n::{tr, trf};
 use crate::state::Modal;
 use crate::theme::{self, Tokens};
 use crate::widgets;
-use craft_anything_ai::requests::{self, Live, Progress};
-use craft_anything_engine::ai_requests::{AiRequest, RequestResult, RequestType};
+use snipe_anything_ai::requests::{self, Live, Progress};
+use snipe_anything_engine::ai_requests::{AiRequest, RequestResult, RequestType};
 use egui::{Id, RichText, Sense, Ui, Vec2};
 use std::time::{Duration, Instant};
 
@@ -39,7 +39,7 @@ pub(crate) fn list(app: &mut CraftApp, ui: &mut Ui, close: &mut bool) {
     let live = requests::live(Instant::now());
     ui.label(theme::heading(tr("AI requests"), theme::SECTION));
     ui.add_space(theme::space::XS);
-    let scope = tr("Requests from this window to API backends. Other apps and other Craft Anything processes aren't included.");
+    let scope = tr("Requests from this window to API backends. Other apps and other Snipe Anything processes aren't included.");
     ui.add(wrapped(RichText::new(scope).color(t.text_dim)));
     ui.add_space(theme::space::SM);
     let done = widgets::primary(ui, "Close");
@@ -156,9 +156,9 @@ fn announce(ui: &mut Ui, live: &Live) {
         let backend = named(backend);
         let values = [("backend", backend.as_str())];
         if refused {
-            trf("{backend}: HTTP 429. Craft Anything will send the request again.", &values)
+            trf("{backend}: HTTP 429. Snipe Anything will send the request again.", &values)
         } else {
-            trf("{backend}: Craft Anything will send the request again.", &values)
+            trf("{backend}: Snipe Anything will send the request again.", &values)
         }
     });
     said.update(refusal, retry);

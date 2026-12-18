@@ -1,5 +1,5 @@
-use craft_anything_formats::{der, pkcs7, verify};
-use craft_anything_testkit::{
+use snipe_anything_formats::{der, pkcs7, verify};
+use snipe_anything_testkit::{
     android::{der as tlv, der_oid},
     crypto,
 };

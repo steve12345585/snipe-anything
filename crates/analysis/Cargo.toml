@@ -1,6 +1,6 @@
 [package]
-name = "craft-anything-analysis"
-description = "Analyzers that turn parsed targets into evidence for Craft Anything"
+name = "snipe-anything-analysis"
+description = "Analyzers that turn parsed targets into evidence for Snipe Anything"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,12 +10,12 @@ publish = false
 workspace = true
 
 [dependencies]
-craft-anything-evidence = { workspace = true }
-craft-anything-formats = { workspace = true }
-craft-anything-disasm = { workspace = true }
-craft-anything-js = { workspace = true }
+snipe-anything-evidence = { workspace = true }
+snipe-anything-formats = { workspace = true }
+snipe-anything-disasm = { workspace = true }
+snipe-anything-js = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 
 [dev-dependencies]
-craft-anything-testkit = { workspace = true }
+snipe-anything-testkit = { workspace = true }

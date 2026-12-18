@@ -10,10 +10,10 @@ use crate::inbox::Inbox;
 use crate::tool::{Ctx, Effects, Requires, ToolOutput, ToolSpec, Toolset, parse_params, schema_of};
 use crate::tools::interaction_tools::{Verdict, ask_approval, inbox, inside, resolve, workspace_of};
 use crate::workspace::{AssetRecord, Workspace};
-use craft_anything_engines::assets::{
+use snipe_anything_engines::assets::{
     AssetProvider, AssetProviders, AssetRequest, BILLED, Catalogue, Generated, ImageModel, Shape, about_usd, comfyui, fal, usd,
 };
-use craft_anything_evidence::{ErrorCode, ToolError};
+use snipe_anything_evidence::{ErrorCode, ToolError};
 use schemars::JsonSchema;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -131,7 +131,7 @@ struct Job {
 
 fn job(ctx: &Ctx<'_>) -> Result<Job, ToolError> {
     // First: outside a project no keys are loaded, so "no key" would be wrong for a saved one (#923).
-    let not_project = || ToolError::new(ErrorCode::FeatureMissing, "Assets can only be generated inside a Craft Anything project.");
+    let not_project = || ToolError::new(ErrorCode::FeatureMissing, "Assets can only be generated inside a Snipe Anything project.");
     let inbox = inbox(ctx).ok_or_else(not_project)?;
     let ws = workspace_of(&inbox).ok_or_else(not_project)?;
     let keys = ctx.session.ext.get::<AssetKeys>().unwrap_or_default();
@@ -462,9 +462,9 @@ mod tests {
 
     /// Stands in for fal.ai: records each request's endpoint and answers with a few bytes.
     #[derive(Default)]
-    struct StandIn(craft_anything_platform::sync::Mutex<Vec<String>>);
+    struct StandIn(snipe_anything_platform::sync::Mutex<Vec<String>>);
 
-    impl craft_anything_engines::assets::AssetProvider for StandIn {
+    impl snipe_anything_engines::assets::AssetProvider for StandIn {
         fn id(&self) -> &'static str {
             "fal"
         }
@@ -515,7 +515,7 @@ mod tests {
         picture: bool,
     }
 
-    impl craft_anything_engines::assets::AssetProvider for RateLimited {
+    impl snipe_anything_engines::assets::AssetProvider for RateLimited {
         fn id(&self) -> &'static str {
             "fal"
         }
@@ -568,7 +568,7 @@ mod tests {
     /// the file was made and couldn't be fetched (`yes`).
     struct Billed(&'static str);
 
-    impl craft_anything_engines::assets::AssetProvider for Billed {
+    impl snipe_anything_engines::assets::AssetProvider for Billed {
         fn id(&self) -> &'static str {
             "fal"
         }
@@ -706,7 +706,7 @@ mod tests {
     /// A provider that serves nothing in the catalogue.
     struct Named(&'static str);
 
-    impl craft_anything_engines::assets::AssetProvider for Named {
+    impl snipe_anything_engines::assets::AssetProvider for Named {
         fn id(&self) -> &'static str {
             self.0
         }
@@ -725,7 +725,7 @@ mod tests {
         let err =
             e.call("assets_image_generate", json!({"prompt": "a crate", "save_as": "crate.png"}), crate::CallOptions::new(crate::Caller::Cli)).err().unwrap();
         assert_eq!(err.code, ErrorCode::FeatureMissing);
-        assert!(err.message.contains("inside a Craft Anything project"), "{}", err.message);
+        assert!(err.message.contains("inside a Snipe Anything project"), "{}", err.message);
     }
 
     #[test]
@@ -853,7 +853,7 @@ mod tests {
     /// the server's address means nothing to fal.ai.
     struct Model3dFromData;
 
-    impl craft_anything_engines::assets::AssetProvider for Model3dFromData {
+    impl snipe_anything_engines::assets::AssetProvider for Model3dFromData {
         fn id(&self) -> &'static str {
             "fal"
         }

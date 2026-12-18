@@ -1,17 +1,14 @@
 <p align="center">
-  <a href="https://getartcraft.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artcraft-logo-white.svg">
-      <img alt="ArtCraft" src="docs/brand/artcraft-logo.svg" width="200">
-    </picture>
+  <a href="https://github.com/steve12345585/snipe-anything/">
+    <img alt="Snipe Anything" src="docs/brand/snipe-anything-wordmark.png" width="300">
   </a>
 </p>
 
 <p align="center">
-  <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.craft-anything.png" width="128" height="128" alt="Craft Anything icon: an engraved raven on a blue tile">
+  <img src="assets/app-icon/hicolor/256x256/apps/com.snipebrowser.snipe-anything.png" width="128" height="128" alt="Snipe Anything icon: a metallic Sa monogram with the Snipe scope emblem">
 </p>
 
-<h1 align="center">Craft Anything</h1>
+<h1 align="center">Snipe Anything</h1>
 
 <p align="center">
   <b>English</b> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-hant.md">繁體中文</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.pt.md">Português</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a>
@@ -29,32 +26,32 @@
   <img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-3a3a3a?style=flat-square">
   <img alt="Status: early alpha" src="https://img.shields.io/badge/status-early%20alpha-d69e2e?style=flat-square">
   <br>
-  <a href="https://sonarcloud.io/project/overview?id=storytold_craft-anything"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
-  <a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit" src="https://img.shields.io/coderabbit/prs/github/storytold/craft-anything?style=flat-square&label=Reviewed%20by%20CodeRabbit&logo=coderabbit"></a>
+  <a href="https://sonarcloud.io/project/overview?id=storytold_snipe-anything"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
+  <a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit" src="https://img.shields.io/coderabbit/prs/github/steve12345585/snipe-anything?style=flat-square&label=Reviewed%20by%20CodeRabbit&logo=coderabbit"></a>
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
+  <a href="https://discord.gg/vs3eh5YhX"><img alt="Join the community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
 </p>
 
 <p align="center">
-  <a href="#downloads"><b>Download Craft Anything</b></a> ·
-  <a href="https://getartcraft.com/">ArtCraft</a> ·
-  <a href="https://getartcraft.com/apps">All Crafting Apps</a>
+  <a href="#downloads"><b>Download Snipe Anything</b></a> ·
+  <a href="https://github.com/steve12345585/snipe-anything/">Snipe</a> ·
+  <a href="https://github.com/steve12345585/snipe-anything/apps">All Crafting Apps</a>
 </p>
 
 <br>
 
 <p align="center">
-  <img src="docs/images/project-website.png" alt="A website project in Craft Anything: the check lists what doesn't match yet and how alike each page is, the builder says its version is ready, an approval card asks before running a command, and the plan shows two of four steps done" width="100%">
+  <img src="docs/images/project-website.png" alt="A website project in Snipe Anything: the check lists what doesn't match yet and how alike each page is, the builder says its version is ready, an approval card asks before running a command, and the plan shows two of four steps done" width="100%">
   <br>
   <sub>A website project: each check says how alike the build is, you approve anything outside the rules, and the plan shows what's left.</sub>
 </p>
 
 > [!NOTE]
-> **ArtCraft is a community of artists from all walks of life.** Painters, photographers,
+> **Snipe is a community of artists from all walks of life.** Painters, photographers,
 > filmmakers, illustrators, designers, animators, hobbyists, and people who picked up a pencil
-> last week. If you make things, you're one of us. **[Come say hi on Discord](https://discord.gg/artcraft).**
+> last week. If you make things, you're one of us. **[Come say hi on Discord](https://discord.gg/vs3eh5YhX).**
 
 <p align="center">
   <a href="#how-it-works">How it works</a> ·
@@ -65,7 +62,7 @@
   <a href="#get-started">Get started</a> ·
   <a href="#status">Status</a> ·
   <a href="#downloads">Downloads</a> ·
-  <a href="https://discord.gg/artcraft">Discord</a>
+  <a href="https://discord.gg/vs3eh5YhX">Discord</a>
 </p>
 
 <br>
@@ -95,7 +92,7 @@
 
 ## How it works
 
-Point Craft Anything at a target, say what you want, and press Start. It works in four steps,
+Point Snipe Anything at a target, say what you want, and press Start. It works in four steps,
 asking you in plain words when a decision is yours:
 
 1. **Study:** inspect the original: its pages at every width, its code, its files, how it runs.
@@ -132,7 +129,7 @@ Both modes drive the same engine.
 ## Clean room or Deep
 
 - **Clean room** (the default): nothing inside the original is read, not its code, files or page
-  source. Craft Anything works from what you can see: pictures you add, the website as a visitor
+  source. Snipe Anything works from what you can see: pictures you add, the website as a visitor
   sees it (screenshots, visible text, measured layout, colours, fonts and spacing, menus opened)
   and, when you allow it, a picture of the app's window. Tools that would look inside are refused
   and say how to turn on Deep mode.
@@ -140,9 +137,9 @@ Both modes drive the same engine.
   built-in engines (and Ghidra when it's installed), a website's JavaScript is read and its start
   page watched, and the builder may use all of them.
 
-Clean room is a rule about what Craft Anything offers and refuses. It is not an operating-system
+Clean room is a rule about what Snipe Anything offers and refuses. It is not an operating-system
 sandbox: it doesn't isolate your computer. A coding agent you run still acts as you, and what it can
-read, write or run depends on its own permissions. Which of an agent's own tools Craft Anything can
+read, write or run depends on its own permissions. Which of an agent's own tools Snipe Anything can
 refuse differs by agent; for Claude Code's tools in chats and questions, see
 [`docs/claude-code.md`](docs/claude-code.md).
 
@@ -158,7 +155,7 @@ Switch in the title bar or Settings, with `settings_set deep_mode true`, or for 
 ## AI
 
 Building needs a coding agent on your computer. **Claude Code** is supported first: Craft
-Anything runs your own, unmodified `claude` program, which uses your own sign-in; Craft Anything
+Anything runs your own, unmodified `claude` program, which uses your own sign-in; Snipe Anything
 never sees or handles your account. Your use of it falls under your own agreement with
 Anthropic. See [docs/claude-code.md](docs/claude-code.md) for how and why. A Codex adapter
 exists but hasn't been verified on a real install yet. **GitHub Copilot** can use your installed
@@ -177,14 +174,14 @@ Every tool is also a CLI subcommand and an MCP tool, so an agent can study a tar
 whole rebuild without the app:
 
 ```sh
-craft-anything-cli commands                                   # every tool, by toolset
-craft-anything-cli mcp                                        # serve them to any MCP client
-craft-anything-cli rebuild https://example.com "Recreate this website"
+snipe-anything-cli commands                                   # every tool, by toolset
+snipe-anything-cli mcp                                        # serve them to any MCP client
+snipe-anything-cli rebuild https://example.com "Recreate this website"
 ```
 
 Results are evidence records with their confidence, coverage and limitations; big ones come back
-as a summary first and are paged with `core_evidence_browse`. `craft-anything-cli setup`
-connects Craft Anything to coding-agent apps.
+as a summary first and are paged with `core_evidence_browse`. `snipe-anything-cli setup`
+connects Snipe Anything to coding-agent apps.
 
 ## Under the hood
 
@@ -207,23 +204,23 @@ sudo apt-get install build-essential libxkbcommon-dev libxkbcommon-x11-0 libwayl
 Then:
 
 ```sh
-git clone https://github.com/storytold/craft-anything && cd craft-anything
-cargo run --release -p craft-anything                # the desktop app
-cargo install --path apps/craft-anything-cli         # the CLI, as `craft-anything-cli`
-craft-anything-cli doctor                            # checks the install, coding agents and engines
+git clone https://github.com/steve12345585/snipe-anything && cd snipe-anything
+cargo run --release -p snipe-anything                # the desktop app
+cargo install --path apps/snipe-anything-cli         # the CLI, as `snipe-anything-cli`
+snipe-anything-cli doctor                            # checks the install, coding agents and engines
 ```
 
 Building needs a coding agent signed in on your computer (see [AI](#ai)); `doctor` says what's
 missing. Rebuild from the command line (questions are asked in the terminal):
 
 ```sh
-craft-anything-cli rebuild https://example.com "Recreate this website"
-craft-anything-cli rebuild - "A snake game in Rust" --rounds 1
-craft-anything-cli rebuild https://example.com "Make the header blue" --continue-in "<project folder>"
-craft-anything-cli rebuild - "Add a contact form" --project-folder "<your folder>" --existing edit
+snipe-anything-cli rebuild https://example.com "Recreate this website"
+snipe-anything-cli rebuild - "A snake game in Rust" --rounds 1
+snipe-anything-cli rebuild https://example.com "Make the header blue" --continue-in "<project folder>"
+snipe-anything-cli rebuild - "Add a contact form" --project-folder "<your folder>" --existing edit
 ```
 
-New projects go in `Documents/Craft Anything` (change it in Settings → General). Each project
+New projects go in `Documents/Snipe Anything` (change it in Settings → General). Each project
 folder holds `craft.json` (the request, target, status and history), `capture/` (what was
 recorded from the target), `app/` (the generated project), `checks/` (each comparison against
 the original), `investigation.cany/` (evidence) and `inbox/` (open questions).
@@ -237,7 +234,7 @@ only takes it off the list.
 ## Status
 
 > [!IMPORTANT]
-> **Status:** Craft Anything is in early alpha. What works today, what is partial and what's next:
+> **Status:** Snipe Anything is in early alpha. What works today, what is partial and what's next:
 >
 > - **Works today:** the desktop app (Simple and Advanced), the CLI and the MCP server; the
 >   Study → Build → Check → Ready workflow for websites, apps and games with Claude Code as the
@@ -247,15 +244,15 @@ only takes it off the list.
 > - **Partly there:** building with API keys and other coding agents (built, not yet run live),
 >   behaviour checks for apps and games, a few engine tools tested only against stand-ins.
 > - **Released:** public releases with installers for Windows, macOS, Linux and FreeBSD are
->   published on the [Releases page](https://github.com/storytold/craft-anything/releases); they are
+>   published on the [Releases page](https://github.com/steve12345585/snipe-anything/releases); they are
 >   still alpha.
 >
 > [docs/STATUS.md](docs/STATUS.md) has the detail and how each part was checked,
 > [docs/tool-status.md](docs/tool-status.md) the tool-by-tool checklist, and
 > [docs/ROADMAP.md](docs/ROADMAP.md) the plan, item by item. Please file issues, or tell us what
-> broke on [Discord](https://discord.gg/artcraft).
+> broke on [Discord](https://discord.gg/vs3eh5YhX).
 
-**Responsible use.** Use Craft Anything on software you own or are allowed to examine. It never
+**Responsible use.** Use Snipe Anything on software you own or are allowed to examine. It never
 bypasses DRM, logins or anti-cheat. Rebuilds recreate layout, style and behaviour from evidence;
 the agent is told not to copy logos, photos or text unless you confirm you own them or have
 permission.
@@ -263,21 +260,21 @@ permission.
 **Installing dependencies runs code.** When a builder installs a project's dependencies, the commands
 run on your computer, and the packages can run code while they install. npm runs each package's
 install scripts by default, and Rust build scripts and Python source packages run their own setup
-code. Craft Anything asks before a command of a kind it hasn't seen in this project (`npm`, `cargo`…).
+code. Snipe Anything asks before a command of a kind it hasn't seen in this project (`npm`, `cargo`…).
 Choosing "always allow" for `npm` lets every later npm command run without asking, so only do that
 for a project whose dependencies you trust. To install npm packages without their install scripts,
 run `npm install --ignore-scripts`.
 
 ## Downloads
 
-On GitHub, the [latest release](https://github.com/storytold/craft-anything/releases/latest) has every build listed below, and [all releases](https://github.com/storytold/craft-anything/releases) has earlier versions and their notes. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a checksum for every file.
+On GitHub, the [latest release](https://github.com/steve12345585/snipe-anything/releases/latest) has every build listed below, and [all releases](https://github.com/steve12345585/snipe-anything/releases) has earlier versions and their notes. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a checksum for every file.
 
 ### Windows
 
 | Build | Installer | Portable |
 |---|---|---|
-| x64 (64-bit Intel/AMD) | `craft-anything-<ver>-windows-x64.msi` | `craft-anything-<ver>-windows-x64-portable.zip` |
-| arm64 (Snapdragon and other ARM PCs) | `craft-anything-<ver>-windows-arm64.msi` | `craft-anything-<ver>-windows-arm64-portable.zip` |
+| x64 (64-bit Intel/AMD) | `snipe-anything-<ver>-windows-x64.msi` | `snipe-anything-<ver>-windows-x64-portable.zip` |
+| arm64 (Snapdragon and other ARM PCs) | `snipe-anything-<ver>-windows-arm64.msi` | `snipe-anything-<ver>-windows-arm64-portable.zip` |
 
 Installers and executables are code-signed. The portable zip keeps its settings next to the app.
 
@@ -285,29 +282,29 @@ Installers and executables are code-signed. The portable zip keeps its settings 
 
 | Build | File | Notes |
 |---|---|---|
-| App, universal (Apple silicon + Intel) | `craft-anything-<ver>-macos-universal.dmg` | Signed and notarized |
-| Command-line tool, universal | `craft-anything-cli-<ver>-macos-universal.zip` | Signed and notarized; see below if macOS blocks it |
+| App, universal (Apple silicon + Intel) | `snipe-anything-<ver>-macos-universal.dmg` | Signed and notarized |
+| Command-line tool, universal | `snipe-anything-cli-<ver>-macos-universal.zip` | Signed and notarized; see below if macOS blocks it |
 
 Versions after 0.2.0 include the command-line tool in the app, so builds don't need the separate
 zip. You only need it to use the command line without the app.
 
-A browser download of the zip can stop with "Apple could not verify craft-anything-cli" (a lone
+A browser download of the zip can stop with "Apple could not verify snipe-anything-cli" (a lone
 program can't carry its notarization with it, so macOS has to look it up online). A download from
 the terminal isn't checked this way, so use this instead:
 
 ```sh
 ver=0.2.0   # change this to the version you want
-curl -fLO "https://github.com/storytold/craft-anything/releases/download/v$ver/craft-anything-cli-$ver-macos-universal.zip"
-ditto -x -k "craft-anything-cli-$ver-macos-universal.zip" .
+curl -fLO "https://github.com/steve12345585/snipe-anything/releases/download/v$ver/snipe-anything-cli-$ver-macos-universal.zip"
+ditto -x -k "snipe-anything-cli-$ver-macos-universal.zip" .
 mkdir -p ~/.local/bin
-mv "craft-anything-cli-$ver-macos-universal/craft-anything-cli" ~/.local/bin/
-~/.local/bin/craft-anything-cli --version
+mv "snipe-anything-cli-$ver-macos-universal/snipe-anything-cli" ~/.local/bin/
+~/.local/bin/snipe-anything-cli --version
 ```
 
-To run it as just `craft-anything-cli`, add `~/.local/bin` to your `PATH`.
+To run it as just `snipe-anything-cli`, add `~/.local/bin` to your `PATH`.
 
 If you already have the blocked copy, press Done (not Move to Bin), then run
-`xattr -d com.apple.quarantine <path to craft-anything-cli>`, or allow it in System Settings →
+`xattr -d com.apple.quarantine <path to snipe-anything-cli>`, or allow it in System Settings →
 Privacy & Security → Open Anyway.
 
 #### Checking that a Mac download is signed and notarized
@@ -317,17 +314,17 @@ yourself, run these in Terminal (replace `<ver>` with the version and the paths 
 
 ```sh
 # The disk image: "accepted" and "source=Notarized Developer ID" mean it passed
-spctl --assess --type open --context context:primary-signature -v "craft-anything-<ver>-macos-universal.dmg"
+spctl --assess --type open --context context:primary-signature -v "snipe-anything-<ver>-macos-universal.dmg"
 # The notarization ticket is attached: prints "The validate action worked!"
-xcrun stapler validate "craft-anything-<ver>-macos-universal.dmg"
+xcrun stapler validate "snipe-anything-<ver>-macos-universal.dmg"
 
 # The app, after you open the disk image: the signature must verify
-codesign --verify --deep --strict --verbose=2 "/Volumes/<disk image name>/Craft Anything.app"
-spctl --assess --type execute --verbose "/Volumes/<disk image name>/Craft Anything.app"
+codesign --verify --deep --strict --verbose=2 "/Volumes/<disk image name>/Snipe Anything.app"
+spctl --assess --type execute --verbose "/Volumes/<disk image name>/Snipe Anything.app"
 
 # The command-line tool: a bare program can't carry a ticket, so macOS checks it online
-codesign --verify --strict --verbose=2 ~/.local/bin/craft-anything-cli
-codesign -dv --verbose=4 ~/.local/bin/craft-anything-cli 2>&1 | grep Authority
+codesign --verify --strict --verbose=2 ~/.local/bin/snipe-anything-cli
+codesign -dv --verbose=4 ~/.local/bin/snipe-anything-cli 2>&1 | grep Authority
 ```
 
 The `Authority` lines should name a "Developer ID Application" certificate. If a check fails, don't
@@ -337,17 +334,17 @@ run the file; report it with the output and the release tag.
 
 | Format | x86_64 | aarch64 (ARM64) | Notes |
 |---|---|---|---|
-| AppImage | `craft-anything-<ver>-linux-x86_64.AppImage` | `craft-anything-<ver>-linux-aarch64.AppImage` | Runs anywhere; updates itself with [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) (`.zsync` files) |
-| Flatpak | `craft-anything-<ver>-linux-x86_64.flatpak` | `craft-anything-<ver>-linux-aarch64.flatpak` | Sandboxed, so it can't start a browser on your computer, which studying websites needs, or use your computer's compilers and toolchains (Rust, a C compiler, Unity or Unreal), which building needs: use another package for those; `flatpak install --user <file>` |
-| Debian/Ubuntu | `craft-anything-<ver>-linux-x86_64.deb` | `craft-anything-<ver>-linux-aarch64.deb` | |
-| Fedora/RHEL/openSUSE | `craft-anything-<ver>-linux-x86_64.rpm` | `craft-anything-<ver>-linux-aarch64.rpm` | |
-| Tarball | `craft-anything-<ver>-linux-x86_64.tar.gz` | `craft-anything-<ver>-linux-aarch64.tar.gz` | Unpack anywhere |
+| AppImage | `snipe-anything-<ver>-linux-x86_64.AppImage` | `snipe-anything-<ver>-linux-aarch64.AppImage` | Runs anywhere; updates itself with [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) (`.zsync` files) |
+| Flatpak | `snipe-anything-<ver>-linux-x86_64.flatpak` | `snipe-anything-<ver>-linux-aarch64.flatpak` | Sandboxed, so it can't start a browser on your computer, which studying websites needs, or use your computer's compilers and toolchains (Rust, a C compiler, Unity or Unreal), which building needs: use another package for those; `flatpak install --user <file>` |
+| Debian/Ubuntu | `snipe-anything-<ver>-linux-x86_64.deb` | `snipe-anything-<ver>-linux-aarch64.deb` | |
+| Fedora/RHEL/openSUSE | `snipe-anything-<ver>-linux-x86_64.rpm` | `snipe-anything-<ver>-linux-aarch64.rpm` | |
+| Tarball | `snipe-anything-<ver>-linux-x86_64.tar.gz` | `snipe-anything-<ver>-linux-aarch64.tar.gz` | Unpack anywhere |
 
-RISC-V (riscv64) builds are available as `craft-anything-<ver>-linux-riscv64.tar.gz`, `craft-anything-<ver>-linux-riscv64.deb`, and `craft-anything-<ver>-linux-riscv64.rpm`.
+RISC-V (riscv64) builds are available as `snipe-anything-<ver>-linux-riscv64.tar.gz`, `snipe-anything-<ver>-linux-riscv64.deb`, and `snipe-anything-<ver>-linux-riscv64.rpm`.
 
 The AppImage carries the CLI too: run `<AppImage> --cli <command>` (for example
 `<AppImage> --cli mcp` for an MCP client), or make a link to the AppImage named
-`craft-anything-cli` and run that.
+`snipe-anything-cli` and run that.
 
 ### FreeBSD
 
@@ -356,19 +353,19 @@ are built against FreeBSD 15.1-STABLE; older FreeBSD versions are not supported.
 
 | Build | File |
 |---|---|
-| x86_64 | `craft-anything-<ver>-freebsd-x86_64.tar.gz` |
-| aarch64 (ARM64) | `craft-anything-<ver>-freebsd-aarch64.tar.gz` |
+| x86_64 | `snipe-anything-<ver>-freebsd-x86_64.tar.gz` |
+| aarch64 (ARM64) | `snipe-anything-<ver>-freebsd-aarch64.tar.gz` |
 
 ### Web (WebAssembly)
 
 | Build | File | Notes |
 |---|---|---|
-| Browser viewer | `craft-anything-web-<ver>.zip` | Says what a file is, in the browser (the file never leaves it); host the folder on any static web server ([packaging/web/README.md](packaging/web/README.md)) |
+| Browser viewer | `snipe-anything-web-<ver>.zip` | Says what a file is, in the browser (the file never leaves it); host the folder on any static web server ([packaging/web/README.md](packaging/web/README.md)) |
 
 <br>
 
 <p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
+  <a href="https://discord.gg/vs3eh5YhX"><img alt="Join the community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
 </p>
 
 <h3 align="center">Come make things with us</h3>
@@ -381,10 +378,10 @@ are built against FreeBSD 15.1-STABLE; older FreeBSD versions are not supported.
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/artcraft"><b>discord.gg/artcraft</b></a> ·
-  <a href="https://getartcraft.com/">getartcraft.com</a> ·
-  <a href="https://getartcraft.com/apps">The Crafting Apps</a> ·
-  <a href="https://github.com/storytold/craft-anything">Craft Anything</a>
+  <a href="https://discord.gg/vs3eh5YhX"><b>discord.gg/vs3eh5YhX</b></a> ·
+  <a href="https://github.com/steve12345585/snipe-anything/">github.com/steve12345585/snipe-anything</a> ·
+  <a href="https://github.com/steve12345585/snipe-anything/apps">The Crafting Apps</a> ·
+  <a href="https://github.com/steve12345585/snipe-anything">Snipe Anything</a>
 </p>
 
 ---
@@ -393,29 +390,29 @@ are built against FreeBSD 15.1-STABLE; older FreeBSD versions are not supported.
 
 | | App | What it's for | Code | Learn more |
 |:-:|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | Image editing: layers, masks, type and real PSD files | [GitHub](https://github.com/storytold/photocraft) | [Website](https://getartcraft.com/apps/photocraft) |
-| <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | Vector illustration | [GitHub](https://github.com/storytold/vectorcraft) | [Website](https://getartcraft.com/apps/vectorcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | Video editing, color and sound | [GitHub](https://github.com/storytold/filmcraft) | [Website](https://getartcraft.com/apps/filmcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | Photo library and raw development | [GitHub](https://github.com/storytold/lightcraft) | [Website](https://getartcraft.com/apps/lightcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | Reading, organizing and protecting PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Website](https://getartcraft.com/apps/pdfcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | Motion graphics and visual effects | [GitHub](https://github.com/storytold/effectcraft) | [Website](https://getartcraft.com/apps/effectcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | Page layout and publishing | [GitHub](https://github.com/storytold/designcraft) | [Website](https://getartcraft.com/apps/designcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.figcraft.png" alt="" width="32" height="32"> | **FigCraft** | Interface design and prototyping | [GitHub](https://github.com/storytold/figcraft) | [Website](https://getartcraft.com/apps/figcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/wordcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.wordcraft.png" alt="" width="32" height="32"> | **WordCraft** | Word processing and documents | [GitHub](https://github.com/storytold/wordcraft) | [Website](https://getartcraft.com/apps/wordcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/soundcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.soundcraft.png" alt="" width="32" height="32"> | **SoundCraft** | Audio recording and editing | [GitHub](https://github.com/storytold/soundcraft) | [Website](https://getartcraft.com/apps/soundcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/deckcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.deckcraft.png" alt="" width="32" height="32"> | **DeckCraft** | Presentations and slide decks | [GitHub](https://github.com/storytold/deckcraft) | [Website](https://getartcraft.com/apps/deckcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/cadcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.cadcraft.png" alt="" width="32" height="32"> | **CADCraft** | Computer-aided design | [GitHub](https://github.com/storytold/cadcraft) | [Website](https://getartcraft.com/apps/cadcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/gridcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.gridcraft.png" alt="" width="32" height="32"> | **GridCraft** | Spreadsheets and data | [GitHub](https://github.com/storytold/gridcraft) | [Website](https://getartcraft.com/apps/gridcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/texturecraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.texturecraft.png" alt="" width="32" height="32"> | **TextureCraft** | 3D texture painting | [GitHub](https://github.com/storytold/texturecraft) | [Website](https://getartcraft.com/apps/texturecraft) |
-| <img src="https://raw.githubusercontent.com/storytold/materialcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.materialcraft.png" alt="" width="32" height="32"> | **MaterialCraft** | Node-based procedural materials | [GitHub](https://github.com/storytold/materialcraft) | [Website](https://getartcraft.com/apps/materialcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/craft-anything/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.craft-anything.png" alt="" width="32" height="32"> | **Craft Anything** | See how any software works, then build your own | [GitHub](https://github.com/storytold/craft-anything) | [Website](https://getartcraft.com/apps/craft-anything) |
+| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | Image editing: layers, masks, type and real PSD files | [GitHub](https://github.com/storytold/photocraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/photocraft) |
+| <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | Vector illustration | [GitHub](https://github.com/storytold/vectorcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/vectorcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | Video editing, color and sound | [GitHub](https://github.com/storytold/filmcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/filmcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | Photo library and raw development | [GitHub](https://github.com/storytold/lightcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/lightcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | Reading, organizing and protecting PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/pdfcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | Motion graphics and visual effects | [GitHub](https://github.com/storytold/effectcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/effectcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | Page layout and publishing | [GitHub](https://github.com/storytold/designcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/designcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.figcraft.png" alt="" width="32" height="32"> | **FigCraft** | Interface design and prototyping | [GitHub](https://github.com/storytold/figcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/figcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/wordcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.wordcraft.png" alt="" width="32" height="32"> | **WordCraft** | Word processing and documents | [GitHub](https://github.com/storytold/wordcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/wordcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/soundcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.soundcraft.png" alt="" width="32" height="32"> | **SoundCraft** | Audio recording and editing | [GitHub](https://github.com/storytold/soundcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/soundcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/deckcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.deckcraft.png" alt="" width="32" height="32"> | **DeckCraft** | Presentations and slide decks | [GitHub](https://github.com/storytold/deckcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/deckcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/cadcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.cadcraft.png" alt="" width="32" height="32"> | **CADCraft** | Computer-aided design | [GitHub](https://github.com/storytold/cadcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/cadcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/gridcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.gridcraft.png" alt="" width="32" height="32"> | **GridCraft** | Spreadsheets and data | [GitHub](https://github.com/storytold/gridcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/gridcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/texturecraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.texturecraft.png" alt="" width="32" height="32"> | **TextureCraft** | 3D texture painting | [GitHub](https://github.com/storytold/texturecraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/texturecraft) |
+| <img src="https://raw.githubusercontent.com/storytold/materialcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.materialcraft.png" alt="" width="32" height="32"> | **MaterialCraft** | Node-based procedural materials | [GitHub](https://github.com/storytold/materialcraft) | [Website](https://github.com/steve12345585/snipe-anything/apps/materialcraft) |
+| <img src="https://raw.githubusercontent.com/steve12345585/snipe-anything/main/assets/app-icon/hicolor/64x64/apps/com.snipebrowser.snipe-anything.png" alt="" width="32" height="32"> | **Snipe Anything** | See how any software works, then build your own | [GitHub](https://github.com/steve12345585/snipe-anything) | [Website](https://github.com/steve12345585/snipe-anything) |
 | <img src="https://raw.githubusercontent.com/tangency-labs/solidcraft/main/assets/icons/app/linux/exports/hicolor/64x64/apps/io.tangencylabs.solidcraft.png" alt="" width="32" height="32"> | **SolidCraft** | Parametric 3D CAD by Tangency Labs (community app) | [GitHub](https://github.com/tangency-labs/solidcraft) | |
 
 
 ## License and credits
 
-Craft Anything is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-Copyright (c) 2026 ArtCraft Team and the Craft Anything contributors ([CONTRIBUTORS.md](CONTRIBUTORS.md)). Required notices are in [NOTICE](NOTICE).
+Snipe Anything is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+Copyright (c) 2026 Snipe team and the Snipe Anything contributors ([CONTRIBUTORS.md](CONTRIBUTORS.md)). Required notices are in [NOTICE](NOTICE).
 
 Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
 with its author, source and license in [ATTRIBUTION.md](ATTRIBUTION.md).
@@ -423,12 +420,12 @@ with its author, source and license in [ATTRIBUTION.md](ATTRIBUTION.md).
 The screenshots show sample projects made for them: example.com, a snake game and a small
 calculator program.
 
-The ArtCraft name, wordmark and logos in [`docs/brand/`](docs/brand/) are trademarks of the
-ArtCraft Team and are not covered by this license. They may be used only unmodified, and only as
-part of this repository and Craft Anything, under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
+The Snipe name, wordmark and logos in [`docs/brand/`](docs/brand/) are trademarks of the
+Snipe team and are not covered by this license. They may be used only unmodified, and only as
+part of this repository and Snipe Anything, under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
 Forks and modified versions must remove them.
 
 <p align="center">
-  <a href="https://getartcraft.com/"><img alt="ArtCraft" src="docs/brand/artcraft-mark.svg" width="28"></a><br>
-  <sub>Made by the <a href="https://getartcraft.com/">ArtCraft</a> team and community.</sub>
+  <a href="https://github.com/steve12345585/snipe-anything/"><img alt="Snipe" src="docs/brand/snipe-anything-icon.png" width="28"></a><br>
+  <sub>Made by the <a href="https://github.com/steve12345585/snipe-anything/">Snipe</a> team and community.</sub>
 </p>

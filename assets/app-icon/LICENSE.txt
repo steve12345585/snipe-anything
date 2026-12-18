@@ -1,10 +1,20 @@
-Craft Anything app icon (craft-anything.svg and every file derived from it in this
-directory: craft-anything-1024.png, craft-anything.icns, craft-anything.ico and
+Snipe Anything app icon (snipe-anything.svg and every file derived from it in this
+directory: snipe-anything-1024.png, snipe-anything.icns, snipe-anything.ico and
 hicolor/).
 
-This is the raven, the Crafting Apps' shared icon, made by the ArtCraft team. It is NOT covered
-by Craft Anything's MIT OR Apache-2.0 license. It is used on the same terms as the ArtCraft
-brand assets in docs/brand/LICENSE-brand.txt, which also say what forks and modified versions
-must do: replace it with their own icon.
+Original artwork made for the Snipe suite by the project owner: a metallic "Sa" monogram
+with the Snipe scope emblem, supplied as a raster master and packaged into the icon
+formats here. No third-party material. Licensed like the rest of Snipe Anything, under
+either of
+
+  * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  * MIT license (https://opensource.org/licenses/MIT)
+
+at your option.
+
+The nightly derivatives in this directory (snipe-anything-nightly-*) still carry the
+pre-rebrand raven artwork pending a re-render against the new masters; the raven was the
+Crafting Apps' shared mark made by the upstream team and was used under the upstream brand
+terms, which required forks to supply their own icon — this file is that replacement.
 
 trace.py is a tool, covered by the repository's MIT OR Apache-2.0 license.

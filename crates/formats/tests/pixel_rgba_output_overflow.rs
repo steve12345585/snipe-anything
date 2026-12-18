@@ -1,4 +1,4 @@
-use craft_anything_formats::{
+use snipe_anything_formats::{
     FormatError,
     pixels::{self, Layout},
 };

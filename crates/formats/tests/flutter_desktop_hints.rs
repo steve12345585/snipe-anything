@@ -1,9 +1,9 @@
 //! Desktop Flutter builds are named by their engine import, and only weakly by text (#2227).
 
-use craft_anything_formats::{hints::detect, parse_binary};
-use craft_anything_testkit as tk;
+use snipe_anything_formats::{hints::detect, parse_binary};
+use snipe_anything_testkit as tk;
 
-fn flutter(data: &[u8]) -> Option<craft_anything_formats::hints::Hint> {
+fn flutter(data: &[u8]) -> Option<snipe_anything_formats::hints::Hint> {
     let b = parse_binary(data).unwrap();
     detect(&b, data).into_iter().find(|h| h.id == "flutter")
 }

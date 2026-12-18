@@ -1,11 +1,11 @@
 {
   "schema": "craft-nightly-release-policy/v3",
-  "repository": "storytold/craft-anything",
+  "repository": "steve12345585/snipe-anything",
   "repository_id": 1440956372,
   "producer_workflow_id": 434269888,
   "producer_workflow_path": ".github/workflows/nightly.yml",
   "producer_tooling_revision": "main",
-  "producer_workflow_ref": "storytold/craft-common-actions/.github/workflows/nightly-unsigned.yml@main",
+  "producer_workflow_ref": "steve12345585/snipe-common-actions/.github/workflows/nightly-unsigned.yml@main",
   "signer_workflow_path": ".github/workflows/nightly-sign.yml",
   "signer_tooling_revision": "main",
   "release_branch": "nightly-signer",
@@ -19,8 +19,8 @@
   "max_age_seconds": 86400,
   "candidate_policy": {
     "schema": "craft-nightly-candidate-policy/v3",
-    "epoch": "craft-anything-nightly-20261128-initial",
-    "repository": "storytold/craft-anything",
+    "epoch": "snipe-anything-nightly-20261128-initial",
+    "repository": "steve12345585/snipe-anything",
     "branch": "main",
     "required_workflows": [
       {
@@ -37,10 +37,10 @@
     ],
     "sonar": {
       "organization": "storytold",
-      "project": "storytold_craft-anything",
+      "project": "storytold_snipe-anything",
       "app_id": 12526,
       "check_name": "SonarCloud Code Analysis",
-      "details_url": "https://sonarcloud.io/dashboard?id=storytold_craft-anything&branch=main",
+      "details_url": "https://sonarcloud.io/dashboard?id=storytold_snipe-anything&branch=main",
       "issue_types": [
         "VULNERABILITY"
       ],

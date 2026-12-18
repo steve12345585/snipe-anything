@@ -137,13 +137,17 @@ same licence; they are not output from the official writer.
 
 ## App icon (`assets/app-icon/`)
 
-The raven, the Crafting Apps' shared icon, made by the ArtCraft team; not open source, used on the
-brand terms below. See `assets/app-icon/LICENSE.txt`.
+The Snipe Anything icon — a metallic "Sa" monogram with the Snipe scope emblem — is original
+artwork made for the Snipe suite by the project owner; MIT OR Apache-2.0. See
+`assets/app-icon/LICENSE.txt`. The `snipe-anything-nightly-*` files still carry the
+pre-rebrand raven artwork pending a re-render; the raven was the Crafting Apps' shared mark,
+made by the upstream team and used under the upstream brand terms.
 
 ## Brand (`docs/brand/`)
 
-The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team and are not covered by
-the open-source licence; see `docs/brand/LICENSE-brand.txt`.
+The Snipe name, wordmark and mark are trademarks of Snipe Group Limited and are not covered
+by the open-source licence; see `docs/brand/LICENSE-brand.txt`. The upstream ArtCraft marks
+were removed in this rebrand and are not redistributed.
 
 ## Optional build-time fonts
 

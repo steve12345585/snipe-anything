@@ -59,7 +59,7 @@ unknown-registry = "deny"
 unknown-git = "deny"
 # Shared native updater, pinned in the UI crate manifest.
 allow-git = [
-    "https://github.com/storytold/craft-libs",
-    "https://github.com/storytold/egui.git",
-    "https://github.com/storytold/winit.git",
+    "https://github.com/steve12345585/snipe-libs",
+    "https://github.com/steve12345585/snipe-egui.git",
+    "https://github.com/steve12345585/snipe-winit.git",
 ]

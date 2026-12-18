@@ -1,4 +1,4 @@
-name: Craft Anything release-ref nightly signer
+name: Snipe Anything release-ref nightly signer
 
 # Enabled for supervised manual dispatch on the dedicated nightly-signer branch, which only ever
 # fast-forwards to reviewed main commits (never the stable release branch).
@@ -18,14 +18,14 @@ on:
 permissions: {}
 
 concurrency:
-  group: craft-anything-nightly-release
+  group: snipe-anything-nightly-release
   cancel-in-progress: false
 
 jobs:
   release:
     # Actual context guards: official repository, manual dispatch, real nightly-signer branch.
     if: >-
-      github.repository == 'storytold/craft-anything' &&
+      github.repository == 'steve12345585/snipe-anything' &&
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/nightly-signer' && github.ref_type == 'branch'
     permissions:
@@ -34,10 +34,10 @@ jobs:
       checks: read
       attestations: write
       id-token: write
-    uses: storytold/craft-common-actions/.github/workflows/nightly-release.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/nightly-release.yml@main
     with:
       tooling-revision: main
-      app-name: craft-anything
+      app-name: snipe-anything
       producer_run_id: ${{ inputs.producer_run_id }}
       producer_run_attempt: ${{ inputs.producer_run_attempt }}
     secrets:
