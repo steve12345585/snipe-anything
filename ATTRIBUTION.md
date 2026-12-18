@@ -146,7 +146,7 @@ made by the upstream team and used under the upstream brand terms.
 ## Brand (`docs/brand/`)
 
 The Snipe name, wordmark and mark are trademarks of Snipe Group Limited and are not covered
-by the open-source licence; see `docs/brand/LICENSE-brand.txt`. The upstream ArtCraft marks
+by the open-source licence; see `docs/brand/LICENSE-brand.txt`. The upstream Snipe marks
 were removed in this rebrand and are not redistributed.
 
 ## Optional build-time fonts

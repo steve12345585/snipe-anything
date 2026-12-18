@@ -15,6 +15,7 @@ use std::sync::mpsc::{Receiver, channel};
 
 const REPO: &str = env!("CARGO_PKG_REPOSITORY");
 const NEW_ISSUE: &str = concat!(env!("CARGO_PKG_REPOSITORY"), "/issues/new/choose");
+const FORUM: &str = "https://snipesearch.proboards.com/board/1/general-discussion";
 
 #[derive(Debug, Clone, Copy)]
 enum Action {
@@ -106,6 +107,7 @@ impl MenuBar {
         let website = item("Snipe Anything on GitHub", None, Action::Url(REPO));
         let updates = item("Check for Updates…", None, Action::Updates);
         let report = item("Report a problem…", None, Action::Url(NEW_ISSUE));
+        let forum = item("Support Forums…", None, Action::Url(FORUM));
         let undo = item("Undo", cmd(Code::KeyZ), Action::Edit(Edit::Undo));
         let redo = item("Redo", Some(Accelerator::new(Modifiers::META | Modifiers::SHIFT, Code::KeyZ)), Action::Edit(Edit::Redo));
         let cut = item("Cut", cmd(Code::KeyX), Action::Edit(Edit::Cut));
@@ -161,7 +163,7 @@ impl MenuBar {
             .and_then(|()| edit.append_items(&[&undo, &redo, &sep(), &cut, &copy, &paste, &sep(), &select_all]))
             .and_then(|()| view.append_items(&[&palette, &sep(), &simple, &advanced, &sep(), &clean, &deep, &sep(), &theme, &sep(), &fullscreen]))
             .and_then(|()| window.append_items(&[&minimise, &zoom, &sep(), &to_front]))
-            .and_then(|()| help.append_items(&[&updates, &sep(), &website, &report]))
+            .and_then(|()| help.append_items(&[&updates, &sep(), &website, &forum, &report]))
             .and_then(|()| menu.append_items(&[&app_menu, &file, &edit, &view, &window, &help]));
         if let Err(e) = built {
             log::warn!("the menu bar couldn't be built: {e}");

@@ -273,7 +273,7 @@ version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
@@ -284,7 +284,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
 dependencies = [
  "anstyle",
  "once_cell_polyfill",
- "windows-sys 0.61.2",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
@@ -2612,7 +2612,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3147,7 +3147,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -4903,7 +4903,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "png 0.18.1",
  "thiserror 2.0.21",
- "windows-sys 0.61.2",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
@@ -5809,7 +5809,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6926,7 +6926,7 @@ dependencies = [
  "cfg-if",
  "libc",
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -7213,7 +7213,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -7270,7 +7270,7 @@ dependencies = [
  "security-framework 3.7.0",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -7810,7 +7810,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "craft-nightly",
  "eframe",
@@ -7827,7 +7827,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-ai"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "base64 0.22.1",
  "dirs 6.0.0",
@@ -7852,7 +7852,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-analysis"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "serde",
  "serde_json",
@@ -7865,7 +7865,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-cli"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "clap",
  "ctrlc",
@@ -7885,7 +7885,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-disasm"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "iced-x86",
  "serde",
@@ -7900,7 +7900,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-engine"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "base64 0.22.1",
  "bitflags 2.13.2",
@@ -7933,7 +7933,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-engines"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "base64 0.22.1",
  "hex",
@@ -7958,7 +7958,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-evidence"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "hex",
  "serde",
@@ -7969,7 +7969,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-formats"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "bzip2-rs 0.1.2 (registry+https://github.com/rust-lang/crates.io-index)",
  "craft-android-res",
@@ -8013,7 +8013,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-js"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "hex",
  "oxc_allocator",
@@ -8034,7 +8034,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-mcp"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "craft-jsonrpc",
  "craft-mcp-server",
@@ -8049,7 +8049,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-platform"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "base64 0.22.1",
  "hex",
@@ -8073,7 +8073,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-setup"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "log",
  "schemars",
@@ -8092,7 +8092,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-testkit"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "miniz_oxide 0.8.9",
  "p256 0.13.2",
@@ -8105,7 +8105,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-ui-egui"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "arboard",
  "craft-ui",
@@ -8132,7 +8132,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-web"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "eframe",
  "egui",
@@ -8356,7 +8356,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -8705,7 +8705,7 @@ checksum = "f2f6fb2847f6742cd76af783a2a2c49e9375d0a111c7bef6f71cd9e738c72d6e"
 dependencies = [
  "memoffset",
  "tempfile",
- "windows-sys 0.61.2",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
@@ -9734,7 +9734,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -10367,7 +10367,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.7.2"
+version = "0.7.3"
 dependencies = [
  "proc-macro2",
  "quote",

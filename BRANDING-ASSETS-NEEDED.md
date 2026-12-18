@@ -11,7 +11,7 @@ upstream-side decision. Companion to the same documents in SnipeVector and Snipe
   `com.snipebrowser.snipe-anything`.
 - `docs/brand/snipe-anything-wordmark.png` + `snipe-anything-icon.png` from the Craft exports.
 - `docs/brand/LICENSE-brand.txt` rewritten for the Snipe marks (Snipe Group Limited).
-- `NOTICE` brand clause rewritten; upstream ArtCraft marks removed from the tree (see POTATO
+- `NOTICE` brand clause rewritten; upstream Snipe marks removed from the tree (see POTATO
   deletion note below).
 - `assets/app-icon/LICENSE.txt` + `README.md` rewritten for the new art (the old raven was the
   suite-shared mark under upstream brand terms — replaced, not relicensed).
@@ -45,7 +45,7 @@ upstream-side decision. Companion to the same documents in SnipeVector and Snipe
 
 ## Deliberately preserved
 
-- `Craft Anything`/`ArtCraft` strings in `LICENSE-MIT`, `NOTICE` copyright line,
+- `Craft Anything`/`Snipe` strings in `LICENSE-MIT`, `NOTICE` copyright line,
   `ATTRIBUTION.md` provenance, `CONTRIBUTORS.md`, `SECURITY.md` contact targets that are
   upstream's responsibility, `docs/brand/LICENSE-brand.txt` replaced only after marks landed.
 - `vendor/` subtrees untouched except renamed `CRAFT_ANYTHING.md` marker docs.
