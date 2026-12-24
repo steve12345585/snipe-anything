@@ -2872,7 +2872,6 @@ dependencies = [
 [[package]]
 name = "egui-wgpu"
 version = "0.37.0"
-source = "git+https://github.com/steve12345585/snipe-egui?rev=c4550042e06a4bb43b2c453464b21e247e295dff#c4550042e06a4bb43b2c453464b21e247e295dff"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -2920,6 +2919,7 @@ dependencies = [
  "ahash",
  "egui",
  "enum-map",
+ "image",
  "itertools 0.15.0",
  "log",
  "profiling",
@@ -7810,7 +7810,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "craft-nightly",
  "eframe",
@@ -7827,7 +7827,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-ai"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "base64 0.22.1",
  "dirs 6.0.0",
@@ -7852,7 +7852,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-analysis"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "serde",
  "serde_json",
@@ -7865,7 +7865,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-cli"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "clap",
  "ctrlc",
@@ -7885,7 +7885,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-disasm"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "iced-x86",
  "serde",
@@ -7900,7 +7900,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-engine"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "base64 0.22.1",
  "bitflags 2.13.2",
@@ -7933,7 +7933,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-engines"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "base64 0.22.1",
  "hex",
@@ -7958,7 +7958,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-evidence"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "hex",
  "serde",
@@ -7969,7 +7969,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-formats"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "bzip2-rs 0.1.2 (registry+https://github.com/rust-lang/crates.io-index)",
  "craft-android-res",
@@ -8013,7 +8013,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-js"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "hex",
  "oxc_allocator",
@@ -8034,7 +8034,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-mcp"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "craft-jsonrpc",
  "craft-mcp-server",
@@ -8049,7 +8049,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-platform"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "base64 0.22.1",
  "hex",
@@ -8073,7 +8073,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-setup"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "log",
  "schemars",
@@ -8092,7 +8092,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-testkit"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "miniz_oxide 0.8.9",
  "p256 0.13.2",
@@ -8105,7 +8105,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-ui-egui"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "arboard",
  "craft-ui",
@@ -8132,7 +8132,7 @@ dependencies = [
 
 [[package]]
 name = "snipe-anything-web"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "eframe",
  "egui",
@@ -10367,7 +10367,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -10847,8 +10847,3 @@ dependencies = [
  "syn 3.0.9",
  "winnow 1.0.4",
 ]
-
-[[patch.unused]]
-name = "egui-wgpu"
-version = "0.37.0"
-

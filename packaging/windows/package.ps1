@@ -106,7 +106,7 @@ New-Item -ItemType Directory -Force -Path $Stage | Out-Null
 $Exes = $Bins | ForEach-Object { "$_.exe" }
 foreach ($exe in $Exes) { Copy-Item (Join-Path $Bin $exe) $Stage }
 
-& (Join-Path $PSScriptRoot 'sign.ps1') @($Exes | ForEach-Object { Join-Path $Stage $_ })
+foreach ($exe in $Exes) { & (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage $exe) }
 
 # ---- MSI ---------------------------------------------------------------------------------------
 # The setup wizard's art, drawn here from the app icon so the MSI shows Snipe Anything rather than
@@ -183,7 +183,20 @@ if ($env:CRAFT_FONTS_DIR) {
 Copy-Item (Join-Path $PSScriptRoot 'portable.txt') $Portable
 $Zip = Join-Path $Dist "snipe-anything-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
-Compress-Archive -Path $Portable -DestinationPath $Zip
+Add-Type -AssemblyName System.IO.Compression -ErrorAction Stop
+Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction Stop
+$zipStream = [IO.File]::Open($Zip, 'Create')
+$zipArchive = New-Object IO.Compression.ZipArchive($zipStream, 'Create')
+try {
+  $zipBase = (Get-Item $Portable).Parent.FullName + [IO.Path]::DirectorySeparatorChar
+  Get-ChildItem -Recurse -File $Portable | ForEach-Object {
+    $zipEntryName = $_.FullName.Substring($zipBase.Length).Replace([IO.Path]::DirectorySeparatorChar, '/')
+    [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zipArchive, $_.FullName, $zipEntryName) | Out-Null
+  }
+} finally {
+  $zipArchive.Dispose()
+  $zipStream.Dispose()
+}
 
 # Smoke-test the CLI when this machine can run it. An ARM64 build made on an x64 runner can't run
 # here; .github/workflows/windows-arm64.yml installs and runs it on ARM64 instead.
